@@ -433,7 +433,7 @@
       </div>
     </div>
     <div class="hidden sm:flex items-center text-xs font-medium text-white/85 shrink-0 ml-4">
-      Eighth Edition · Study Guide
+      Eighth Edition · Clean Study Guide (v6.5)
     </div>
   </header>
 
@@ -612,7 +612,7 @@
               </div>
               <div class="callout callout-concept">
                 <div class="callout-title">Concept: Store-and-Forward Transmission</div>
-                Most packet switches must receive an entire packet of length <code>L</code> bits before transmitting the first bit onto an outbound link of rate <code>R</code> bps. Across <code>N</code> identical links, transmission delay accumulates as <code>d<sub>end-to-end</sub> = N · (L/R)</code>.
+                Most packet switches must receive an entire packet of length <code>L</code> bits before transmitting the first bit onto an outbound link of rate <code>R</code> bps. For a single packet across <code>N</code> identical links, transmission delay is <code>d<sub>end-to-end</sub> = N · (L/R)</code> (for <code>P</code> pipelined packets, total transmission time is <code>(N + P - 1) · (L/R)</code>).
               </div>
               <p>To connect millions of access ISPs globally, the Internet evolved into a <strong>network of networks</strong> comprising Tier-1 ISPs, regional ISPs, Points of Presence (PoPs), multi-homing, peering, Internet Exchange Points (IXPs), and private content-provider networks.</p>
               <ul>
@@ -725,6 +725,32 @@
             `
           },
           {
+            id: "ch1-2-1",
+            tocLabel: "1.2.1–1.2.2 Access & Media",
+            heading: "1.2.1–1.2.2 Access Networks and Physical Media",
+            html: `
+              <p>Access networks connect edge hosts to the first-hop router (edge router). Broadband residential links differ in symmetry, contention, and medium:</p>
+              <ul>
+                <li><strong>DSL:</strong> Uses existing telco twisted-pair to a DSLAM; typically asymmetric downstream/upstream rates.</li>
+                <li><strong>HFC (Cable):</strong> Shared coax/fiber plant feeding a CMTS; bandwidth is shared among active households in a neighborhood.</li>
+                <li><strong>FTTH (PON):</strong> Optical fiber from central office to homes via splitters; supports multi-gigabit speeds.</li>
+                <li><strong>Guided vs. Unguided Media:</strong> Twisted pair (UTP Cat5e/6), coax, multimode/single-mode fiber (low attenuation, immune to EMI), and terrestrial/satellite RF channels.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch1-4-2",
+            tocLabel: "1.4.2–1.4.4 Delay & Throughput",
+            heading: "1.4.2–1.4.4 Queuing Intensity, Traceroute, and Throughput",
+            html: `
+              <p>Let <code>a</code> be average packet arrival rate (packets/s), <code>L</code> be packet length (bits), and <code>R</code> be link rate (bps). <strong>Traffic intensity</strong> is <code>La/R</code>: when <code>La/R &rarr; 1</code>, queuing delay grows rapidly; when <code>La/R &gt; 1</code>, queues overflow.</p>
+              <ul>
+                <li><strong>Traceroute:</strong> Sends UDP/ICMP probes with incrementing TTL values (1, 2, 3, &hellip;) so intermediate routers return ICMP Time Exceeded messages revealing hop RTTs.</li>
+                <li><strong>Throughput:</strong> Instantaneous vs. average rate; for a file of size <code>F</code> transferred over bottleneck rate <code>R<sub>s</sub></code>, ideal transfer time is <code>F / min(R<sub>s</sub>, R<sub>c</sub>)</code>.</li>
+              </ul>
+            `
+          },
+          {
             id: "ch1-6",
             tocLabel: "1.6 Networks Under Attack",
             heading: "1.6 Networks Under Attack",
@@ -772,7 +798,7 @@
               </div>
             `
           }
-        ]
+                ]
       },
 
       ch2: {
@@ -884,6 +910,26 @@
             `
           },
           {
+            id: "ch2-2-4",
+            tocLabel: "2.2.4–2.2.6 Cookies, Cache, HTTP/2",
+            heading: "2.2.4–2.2.6 Cookies, Web Caching, and HTTP/2",
+            html: `
+              <ul>
+                <li><strong>Cookies:</strong> Enable stateful sessions over stateless HTTP using <code>Set-Cookie</code>, <code>Cookie</code>, local browser storage, and server-side session state.</li>
+                <li><strong>Web Caches:</strong> Reduce access-link utilization <code>I / C</code> when traffic intensity approaches 1; conditional <code>GET</code> uses <code>If-Modified-Since</code> / <code>ETag</code> to avoid re-transferring unchanged objects.</li>
+                <li><strong>HTTP/2:</strong> Binary framing, header compression (HPACK), server push, and multiplexed streams over one TCP connection (still subject to TCP-level HOL blocking on packet loss).</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch2-4-3",
+            tocLabel: "2.4.3 DNS Records & Messages",
+            heading: "2.4.3 DNS Resource Records, Caching, and Security",
+            html: `
+              <p>DNS responses carry TTL-bounded records (<code>A</code>, <code>AAAA</code>, <code>NS</code>, <code>CNAME</code>, <code>MX</code>). Negative caching and resolver prefetching lower lookup latency, while <strong>DNSSEC</strong> adds cryptographic signatures to mitigate spoofing/poisoning.</p>
+            `
+          },
+          {
             id: "ch2-6",
             tocLabel: "2.6 Video Streaming and CDNs",
             heading: "2.6 Video Streaming and Content Distribution Networks",
@@ -914,9 +960,33 @@
               </ul>
             `
           },
+
+          {
+            id: "ch2-6-4",
+            tocLabel: "2.6.4 Case Studies: Netflix & YouTube",
+            heading: "2.6.4 Case Studies: Netflix and YouTube",
+            html: `
+              <p>Large-scale video platforms combine DASH adaptive encoding with multi-CDN architectures and specialized edge caches (such as Netflix Open Connect) to serve millions of concurrent streams without overloading transit links.</p>
+              <ul>
+                <li><strong>Manifest &amp; Bitrate Selection:</strong> Players inspect available representations and step up/down resolution based on measured throughput and buffer occupancy.</li>
+                <li><strong>Cache Placement:</strong> Popular catalogs sit on ISP-local or IXP caches; long-tail titles fall back to regional or origin servers.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch2-7-1",
+            tocLabel: "2.7.1–2.7.2 UDP & TCP Sockets",
+            heading: "2.7.1–2.7.2 Socket Programming with UDP and TCP",
+            html: `
+              <ul>
+                <li><strong>UDP Server/Client:</strong> Binds a port with <code>SOCK_DGRAM</code>; uses <code>sendto()</code> and <code>recvfrom()</code> with explicit <code>(host, port)</code> tuples.</li>
+                <li><strong>TCP Server/Client:</strong> Uses <code>SOCK_STREAM</code>; server calls <code>listen()</code> and <code>accept()</code> to spawn per-client sockets over a reliable byte stream.</li>
+              </ul>
+            `
+          },
           {
             id: "ch2-8",
-            tocLabel: "2.8 Summary & Review",
+            tocLabel: "2.8 Summary",
             heading: "2.8 Summary &amp; Review",
             html: `
               <div class="callout callout-example">
@@ -925,7 +995,7 @@
               </div>
             `
           }
-        ]
+                ]
       },
 
       ch3: {
@@ -944,6 +1014,19 @@
                 <li><strong>UDP:</strong> Connectionless, unreliable, minimal overhead. No handshake, no flow control, no congestion control.</li>
                 <li><strong>TCP:</strong> Connection-oriented, reliable, in-order byte stream. Flow control, congestion control, connection setup/teardown.</li>
               </ul>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Property</th><th>UDP</th><th>TCP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Connection Setup</strong></td><td>None (connectionless)</td><td>3-way handshake (1 RTT)</td></tr>
+            <tr><td><strong>Reliability</strong></td><td>Best-effort (unreliable)</td><td>Reliable, ordered byte stream</td></tr>
+            <tr><td><strong>Flow &amp; Congestion Control</strong></td><td>None</td><td><code>rwnd</code> + <code>cwnd</code></td></tr>
+            <tr><td><strong>Header Overhead</strong></td><td>8 bytes</td><td>20+ bytes</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -964,6 +1047,10 @@
             heading: "3.3 Connectionless Transport: UDP",
             html: `
               <p><strong>UDP</strong> adds minimal functionality over IP: multiplexing/demultiplexing and an optional error-checking <strong>checksum</strong> (1s complement sum of 16-bit words). With an 8-byte header (Source Port, Dest Port, Length, Checksum), UDP offers zero handshake delay, no connection state, and fine-grained control over sending rate—ideal for DNS, VoIP, and QUIC.</p>
+<div class="callout callout-example">
+        <div class="callout-title">When UDP Beats TCP</div>
+        Live VoIP/gaming prefers dropping an old voice frame over stalling with head-of-line retransmission; DNS and QUIC also build on UDP for low setup overhead.
+      </div>
             `
           },
           {
@@ -981,6 +1068,18 @@
                 <div class="callout-title">Concept: Pipelining — GBN vs. Selective Repeat</div>
                 Stop-and-wait has poor utilization on high bandwidth-delay product links. <strong>Pipelining</strong> allows multiple unacknowledged packets in flight: <strong>Go-Back-N (GBN)</strong> uses cumulative ACKs and retransmits the entire window on timeout; <strong>Selective Repeat (SR)</strong> uses individual ACKs and buffers out-of-order packets to retransmit only missing ones.
               </div>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Protocol Version</th><th>Channel Assumption</th><th>Mechanism Added</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>rdt 1.0</strong></td><td>Error-free, no loss</td><td>Direct send/receive FSM</td></tr>
+            <tr><td><strong>rdt 2.0 / 2.2</strong></td><td>Bit errors only</td><td>Checksum, ACK/NAK (or dup ACK), seq #</td></tr>
+            <tr><td><strong>rdt 3.0</strong></td><td>Bit errors + loss</td><td>Countdown timer + retransmission</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -1001,11 +1100,41 @@
             `
           },
           {
+            id: "ch3-4-2",
+            tocLabel: "3.4.2–3.4.4 GBN & Selective Repeat",
+            heading: "3.4.2–3.4.4 Pipelined RDT: Go-Back-N and Selective Repeat",
+            html: `
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>Protocol</th><th>ACK Type</th><th>Receiver Buffering</th><th>Window Constraint</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Go-Back-N (GBN)</strong></td><td>Cumulative ACK<sub>n</sub></td><td>Discards out-of-order packets</td><td><code>N &lt; 2<sup>k</sup></code></td></tr>
+                    <tr><td><strong>Selective Repeat (SR)</strong></td><td>Individual ACK<sub>n</sub></td><td>Buffers out-of-order packets</td><td><code>N &le; 2<sup>k-1</sup></code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: "ch3-5-4",
+            tocLabel: "3.5.4–3.5.6 TCP RDT & Handshake",
+            heading: "3.5.4–3.5.6 TCP Reliable Transfer, Doubling Rules, and Teardown",
+            html: `
+              <p>TCP uses a single retransmission timer; cumulative ACKs acknowledge all bytes up to <code>AckNum - 1</code>. <strong>TCP Tahoe</strong> resets <code>cwnd = 1</code> on both timeout and 3 duplicate ACKs, whereas <strong>TCP Reno</strong> enters Fast Recovery on 3 duplicate ACKs.</p>
+            `
+          },
+          {
             id: "ch3-6",
             tocLabel: "3.6 Principles of Congestion Control",
             heading: "3.6 Principles of Congestion Control",
             html: `
               <p>Network congestion occurs when too many sources send too much data too quickly, causing long router queuing delays, packet drops, and wasted transmission capacity from unneeded retransmissions. Approaches include <em>end-to-end congestion control</em> (TCP) and <em>network-assisted congestion control</em> (ECN).</p>
+<div class="callout callout-example">
+        <div class="callout-title">Congestion Collapse Intuition</div>
+        When offered load exceeds link capacity, duplicate retransmissions of delayed packets consume bandwidth without delivering new data, driving goodput toward zero.
+      </div>
             `
           },
           {
@@ -1019,6 +1148,18 @@
                 <li><strong>BBR:</strong> Model-based congestion control measuring bottleneck bandwidth and minimum RTT rather than reacting strictly to packet loss.</li>
                 <li><strong>Fairness:</strong> AIMD converges toward an equal share <code>R/K</code> for <code>K</code> competing TCP sessions sharing a bottleneck link of rate <code>R</code>.</li>
               </ul>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Variant</th><th>Growth Rule</th><th>Loss Reaction</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>TCP Tahoe</strong></td><td>Slow Start &rarr; AIMD</td><td><code>ssthresh = cwnd/2</code>, <code>cwnd = 1</code> on dup ACK &amp; timeout</td></tr>
+            <tr><td><strong>TCP Reno</strong></td><td>Slow Start &rarr; AIMD</td><td>Fast Recovery on 3 dup ACKs; <code>cwnd = 1</code> on timeout</td></tr>
+            <tr><td><strong>TCP CUBIC</strong></td><td>Cubic function of <code>t &minus; K</code></td><td>Multiplicative decrease; fast recovery on high BDP</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -1031,7 +1172,7 @@
           },
           {
             id: "ch3-9",
-            tocLabel: "3.9 Summary & Review",
+            tocLabel: "3.9",
             heading: "3.9 Summary &amp; Review",
             html: `
               <div class="callout callout-example">
@@ -1039,8 +1180,104 @@
                 Distinguish between <em>flow control</em> (protecting the receiver buffer via <code>rwnd</code>) and <em>congestion control</em> (protecting the network via <code>cwnd</code>). Be comfortable tracing GBN/SR sequence numbers, computing TCP RTT/TimeoutInterval, and drawing <code>cwnd</code> graphs.
               </div>
             `
+          },
+          {
+            id: "ch3-10",
+            tocLabel: "3.10",
+            heading: "3.10 TCP Segment Structure",
+            html: `
+              <p>Each TCP segment contains a 20-byte header (plus optional options field) followed by application data. Key header fields:</p>
+              <ul>
+                <li><strong>Source/Destination Port (16 bits each):</strong> Identify sending/receiving processes.</li>
+                <li><strong>Sequence Number (32 bits):</strong> Byte-stream number of the first data octet in this segment (or ISN for SYN).</li>
+                <li><strong>Acknowledgment Number (32 bits):</strong> Next byte the receiver expects (cumulative ACK).</li>
+                <li><strong>Header Length / Data Offset (4 bits):</strong> Where data begins, in 32-bit words.</li>
+                <li><strong>Flags:</strong> URG, ACK, PSH, RST, SYN, FIN.</li>
+                <li><strong>Receive Window (rwnd, 16 bits):</strong> Flow-control window the receiver advertises.</li>
+                <li><strong>Checksum (16 bits):</strong> Covers header + data + pseudo-header.</li>
+                <li><strong>Urgent Pointer (16 bits):</strong> Used with URG flag for urgent data.</li>
+              </ul>
+              <div class="formula-box">
+                Acknowledgment Number = next sequence number the receiver expects to receive
+              </div>
+            `
+          },
+          {
+            id: "ch3-11",
+            tocLabel: "3.11",
+            heading: "3.11 TCP Connection State Machine",
+            html: `
+              <p>TCP is a finite-state machine. Key states and transitions:</p>
+              <ul>
+                <li><strong>CLOSED &rarr; SYN_SENT:</strong> Client sends SYN (active open).</li>
+                <li><strong>LISTEN &rarr; SYN_RCVD:</strong> Server receives SYN (passive open).</li>
+                <li><strong>SYN_RCVD &rarr; ESTABLISHED:</strong> After receiving client's ACK (3-way handshake complete).</li>
+                <li><strong>ESTABLISHED &rarr; FIN_WAIT_1:</strong> Application calls close; local FIN sent.</li>
+                <li><strong>ESTABLISHED &rarr; CLOSE_WAIT:</strong> Remote FIN received; local ACK sent.</li>
+                <li><strong>TIME_WAIT:</strong> After sending final ACK of connection close; waits 2MSL before fully closing.</li>
+              </ul>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: Why TIME_WAIT (2MSL)?</div>
+                Ensures the final ACK has time to reach the other side and lets delayed duplicate segments from the old connection expire before a new connection reuses the same port pair.
+              </div>
+            `
+          },
+          {
+            id: "ch3-12",
+            tocLabel: "3.12",
+            heading: "3.12 TCP Flow Control (Receiver Window rwnd)",
+            html: `
+              <p><strong>Flow control</strong> is a speed-matching service: the sender must not overwhelm the receiver's buffer. The receiver advertises <code>rwnd</code> in every ACK.</p>
+              <div class="formula-box">
+                Sender's allowed window = min(cwnd, rwnd) &nbsp;&nbsp;|&nbsp;&nbsp;
+                LastByteSent - LastByteAcked &le; min(cwnd, rwnd)
+              </div>
+              <ul>
+                <li><strong>rwnd</strong> is receiver-driven and based on free receive buffer space.</li>
+                <li><strong>cwnd</strong> is sender-driven and based on network congestion.</li>
+                <li>The effective sending rate is governed by the smaller of the two windows.</li>
+                <li><strong>Silly window syndrome:</strong> Avoid by not advertising small windows (Clark's solution) and not sending small segments (Nagle's algorithm).</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch3-13",
+            tocLabel: "3.13",
+            heading: "3.13 Congestion Control Phases",
+            html: `
+              <p>TCP adjusts <code>cwnd</code> based on perceived network conditions:</p>
+              <ul>
+                <li><strong>Slow Start:</strong> cwnd doubles every RTT (exponential) until reaching ssthresh or loss.</li>
+                <li><strong>Congestion Avoidance:</strong> cwnd increases by 1 MSS per RTT (linear AIMD additive increase).</li>
+                <li><strong>On triple duplicate ACK (Fast Retransmit):</strong> ssthresh = cwnd/2; cwnd = ssthresh + 3 MSS; enter Fast Recovery (+1 MSS per additional dup ACK; on new ACK, set cwnd = ssthresh).</li>
+                <li><strong>On timeout:</strong> ssthresh = cwnd/2; cwnd = 1 MSS; re-enter Slow Start.</li>
+              </ul>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: AIMD Fairness</strong></div>
+                Additive Increase / Multiplicative Decrease lets K TCP flows sharing a bottleneck link of rate R converge to an approximately fair share R/K.
+              </div>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>#</th><th>Problem</th><th>Solution</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td>Why does TCP use 3 duplicate ACKs instead of waiting for timeout?</td>
+              <td>Duplicate ACKs signal that later segments arrived, so loss is likely mild; Fast Retransmit recovers sooner than a conservative <code>TimeoutInterval</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td>If <code>EstimatedRTT = 100 ms</code> and <code>DevRTT = 10 ms</code>, what is <code>TimeoutInterval</code>?</td>
+              <td><code>100 + 4 &times; 10 = 140 ms</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+            `
           }
-        ]
+                ]
       },
 
       ch4: {
@@ -1056,6 +1293,21 @@
             html: `
               <p>The network layer moves packets from a sending host to a receiving host via two interacting functions: <strong>Forwarding (Data Plane)</strong>—a local, per-router hardware decision transferring a packet from an input link to the appropriate output link—and <strong>Routing (Control Plane)</strong>—the network-wide software logic determining the end-to-end path.</p>
               <p>The Internet provides a <em>best-effort service model</em> with no guarantees on delivery, ordering, delay, or bandwidth.</p>
+<div class="callout callout-example">
+        <div class="callout-title">Quick Mental Model: Data Plane vs. Control Plane</div>
+        Think of a router like a postal sorting hub: the <strong>data plane</strong> is the conveyor belt reading each ZIP code and routing the parcel in nanoseconds; the <strong>control plane</strong> is the logistics team updating the map when roads close.
+      </div>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Plane</th><th>Time Scale</th><th>Implementation</th><th>Main Task</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Data Plane</strong></td><td>Nanoseconds</td><td>Router ASIC / hardware</td><td>Per-packet forwarding lookup &amp; switching</td></tr>
+            <tr><td><strong>Control Plane</strong></td><td>Seconds / minutes</td><td>Routing daemons / SDN</td><td>Compute &amp; populate forwarding tables</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -1068,6 +1320,18 @@
                 <li><strong>Switching Fabric:</strong> Transfers packets from input to output ports via <em>memory</em>, a shared <em>bus</em>, or an <em>interconnection network (crossbar)</em>.</li>
                 <li><strong>Output Ports &amp; Queuing:</strong> Buffers packets and runs scheduling disciplines: <strong>FIFO</strong>, <strong>Priority Queuing</strong>, <strong>Round Robin (RR)</strong>, and <strong>Weighted Fair Queuing (WFQ)</strong>.</li>
               </ul>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Router Component</th><th>Primary Role</th><th>Bottleneck / Risk</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Input Port</strong></td><td>Longest-prefix lookup &amp; physical/link RX</td><td>Lookup speed &amp; head-of-line blocking</td></tr>
+            <tr><td><strong>Switching Fabric</strong></td><td>Move packets across internal paths</td><td>Bus contention / crossbar speed</td></tr>
+            <tr><td><strong>Output Port</strong></td><td>Buffering, scheduling, TX</td><td>Bufferbloat or packet drops on burst</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -1085,6 +1349,22 @@
                 <div class="callout-title">Concept: Longest Prefix Match</div>
                 When multiple forwarding table entries match a destination IP, the router uses the entry with the longest matching prefix (most specific route).
               </div>
+<div class="callout callout-example">
+        <div class="callout-title">Worked Example: CIDR &amp; Longest Prefix Match</div>
+        Suppose a router has two entries: <code>200.23.16.0/20</code> (Link 0) and <code>200.23.24.0/21</code> (Link 1). Packet <code>200.23.24.10</code> matches both, so it picks <strong>Link 1</strong> (/21 is more specific).
+      </div>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Feature</th><th>IPv4</th><th>IPv6</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Address Size</strong></td><td>32 bits</td><td>128 bits</td></tr>
+            <tr><td><strong>Header Length</strong></td><td>20–60 bytes (variable)</td><td>40 bytes (fixed)</td></tr>
+            <tr><td><strong>Router Fragmentation</strong></td><td>Yes</td><td>No (Path MTU Discovery)</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -1093,6 +1373,10 @@
             heading: "4.4 Generalized Forwarding and SDN",
             html: `
               <p>Software-Defined Networking (SDN) generalizes router forwarding into <strong>match-plus-action</strong> flow tables (e.g., <strong>OpenFlow</strong>). Switches match across multiple header fields (Link, Network, Transport) and apply actions such as forwarding, dropping, modifying fields, or sending to the controller.</p>
+<ul>
+        <li><strong>Match fields:</strong> L2 (MAC, VLAN), L3 (IP src/dst, proto), L4 (TCP/UDP ports).</li>
+        <li><strong>Actions:</strong> Forward to port(s), drop, modify header (NAT/TTL), or punt to SDN controller.</li>
+      </ul>
             `
           },
           {
@@ -1101,6 +1385,37 @@
             heading: "4.5 Middleboxes",
             html: `
               <p><strong>Middleboxes</strong> perform specialized functions inside the network beyond standard forwarding—such as NAT boxes, firewalls, intrusion detection systems (IDS), load balancers, and caching appliances.</p>
+<div class="callout callout-concept">
+        <div class="callout-title">Trade-off: Middleboxes vs. End-to-End</div>
+        Middleboxes boost security and bandwidth efficiency, but stateful inspection or port rewriting can break end-to-end protocols (like raw TCP options or peer-to-peer NAT traversal).
+      </div>
+            `
+          },
+          {
+            id: "ch4-2-4",
+            tocLabel: "4.2.4–4.2.5 Queuing & Scheduling",
+            heading: "4.2.4–4.2.5 Router Queuing and Packet Scheduling",
+            html: `
+              <ul>
+                <li><strong>Buffer sizing:</strong> Classic RTT&middot;C rule of thumb vs. smaller buffers when many TCP flows are multiplexed.</li>
+                <li><strong>Scheduling:</strong> FIFO (FCFS), Strict Priority (starvation risk for low-priority queues), Round Robin, and Weighted Fair Queuing (approximates generalized processor sharing).</li>
+              </ul>
+<div class="callout callout-example">
+        <div class="callout-title">Scheduling Intuition</div>
+        <strong>FIFO</strong> is simple but lets big bursts delay interactive traffic; <strong>Priority</strong> protects VoIP/control packets; <strong>WFQ</strong> approximates fair bandwidth sharing weighted by flow importance.
+      </div>
+            `
+          },
+          {
+            id: "ch4-3-4",
+            tocLabel: "4.3.4 IPv6 Transition & Tunneling",
+            heading: "4.3.4 IPv6 Datagram and Dual-Stack / Tunneling",
+            html: `
+              <p>IPv6 replaces IHL, fragmentation fields, and header checksum with <em>Traffic Class</em>, <em>Flow Label</em>, <em>Payload Length</em>, <em>Next Header</em>, and <em>Hop Limit</em>. Encapsulating an IPv6 packet inside an IPv4 payload is called <strong>tunneling</strong>.</p>
+<ul>
+        <li><strong>Dual-stack:</strong> Nodes run both IPv4 and IPv6 stacks simultaneously.</li>
+        <li><strong>Tunneling:</strong> Wraps an IPv6 datagram as the payload of an IPv4 packet across IPv4-only routers.</li>
+      </ul>
             `
           },
           {
@@ -1113,8 +1428,111 @@
                 Practice binary prefix matching for CIDR forwarding tables, trace DHCP/NAT address translations, and contrast IPv4 (32-bit, variable header) with IPv6 (128-bit, fixed 40-byte header).
               </div>
             `
+          },
+          {
+            id: "ch4-7",
+            tocLabel: "4.7 IPv4 Header & Fragmentation",
+            heading: "4.7 IPv4 Header Format and Fragmentation",
+            html: `
+              <p>An IPv4 datagram header is 20 bytes (without options). Key fields:</p>
+              <ul>
+                <li><strong>Version (4 bits):</strong> IPv4.</li>
+                <li><strong>Header Length (IHL, 4 bits):</strong> Header size in 32-bit words.</li>
+                <li><strong>Type of Service (8 bits):</strong> QoS / DSCP marking.</li>
+                <li><strong>Total Length (16 bits):</strong> Header + data, in bytes.</li>
+                <li><strong>Identification, Flags, Fragment Offset:</strong> Used for fragmentation/reassembly.</li>
+                <li><strong>TTL (8 bits):</strong> Time to Live; decremented at each hop, packet dropped at 0.</li>
+                <li><strong>Protocol (8 bits):</strong> Upper-layer protocol (ICMP=1, TCP=6, UDP=17).</li>
+                <li><strong>Header Checksum (16 bits):</strong> Recomputed at each router (TTL changes).</li>
+                <li><strong>Source / Destination IP (32 bits each).</strong></li>
+              </ul>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: Fragmentation</div>
+                If a datagram exceeds an outgoing link's MTU, a router fragments it into smaller packets. Fragments carry the same Identification field and Fragment Offset/Flags so the destination host can reassemble them. IPv6 does not fragment at routers.
+              </div>
+<div class="formula-box">
+        Payload size = Total Length &minus; (IHL &times; 4 bytes) &nbsp;&nbsp;|&nbsp;&nbsp; Offset units = 8 bytes
+      </div>
+            `
+          },
+          {
+            id: "ch4-8",
+            tocLabel: "4.8 CIDR & Subnetting",
+            heading: "4.8 CIDR Addressing and Subnetting",
+            html: `
+              <p><strong>CIDR (Classless Inter-Domain Routing)</strong> uses notation <code>a.b.c.d/x</code> where <code>x</code> is the prefix length. The first <code>x</code> bits are the network prefix; the remaining <code>32-x</code> bits are host bits.</p>
+              <ul>
+                <li><strong>Subnet mask:</strong> <code>x</code> leading 1-bits (e.g., /24 = 255.255.255.0).</li>
+                <li><strong>Usable hosts:</strong> 2<sup>(32-x)</sup> &minus; 2 (subtract network and broadcast addresses).</li>
+                <li><strong>Route aggregation (supernetting):</strong> Advertise one aggregated prefix to cover multiple smaller prefixes, shrinking routing tables.</li>
+                <li><strong>Private address blocks:</strong> 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 (RFC 1918).</li>
+              </ul>
+<div class="callout callout-example">
+        <div class="callout-title">Subnet Sizing Formula</div>
+        For <code>/26</code>: <code>32 - 26 = 6</code> host bits &rarr; <code>2<sup>6</sup> = 64</code> total addresses (<code>62</code> usable host IPs after network &amp; broadcast).
+      </div>
+            `
+          },
+          {
+            id: "ch4-9",
+            tocLabel: "4.9",
+            heading: "4.9 Network Address Translation (NAT)",
+            html: `
+              <p><strong>NAT</strong> allows multiple hosts in a private network to share a single public IPv4 address. A NAT box maintains a translation table mapping (private IP, private port) &harr; (public IP, public port).</p>
+              <ul>
+                <li><strong>Static NAT:</strong> One-to-one mapping (private IP fixed to public IP).</li>
+                <li><strong>Dynamic NAT:</strong> Mapping drawn from a pool of public addresses.</li>
+                <li><strong>PAT / NAPT (Port Address Translation):</strong> Many private hosts share one public IP distinguished by port number&mdash;most common in home routers.</li>
+              </ul>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: NAT Traversal Issue</div>
+                NAT breaks the end-to-end principle: external hosts cannot initiate connections to internal hosts unless a port-forwarding or NAT traversal technique (e.g., UPnP, STUN, hole punching) is used.
+              </div>
+<div class="callout callout-example">
+        <div class="callout-title">NAPT Example</div>
+        Internal hosts <code>192.168.1.10:51234</code> and <code>192.168.1.11:51234</code> can share one public IP <code>1.2.3.4</code> by mapping them to <code>1.2.3.4:60001</code> and <code>1.2.3.4:60002</code>.
+      </div>
+            `
+          },
+          {
+            id: "ch4-10",
+            tocLabel: "4.10",
+            heading: "4.10 DHCP: Dynamic Host Configuration Protocol",
+            html: `
+              <p><strong>DHCP</strong> dynamically assigns IP addresses and configuration via a four-step client-server exchange:</p>
+              <ol>
+                <li><strong>DHCPDISCOVER:</strong> Client broadcasts to find a DHCP server (src 0.0.0.0, dst 255.255.255.255).</li>
+                <li><strong>DHCPOFFER:</strong> Server offers an IP address with lease time.</li>
+                <li><strong>DHCPREQUEST:</strong> Client requests the offered address.</li>
+                <li><strong>DHCPACK:</strong> Server acknowledges and finalizes the lease.</li>
+              </ol>
+              <p>Provided parameters include IP address, subnet mask, default gateway (router), DNS server, and lease duration.</p>
+<div class="callout callout-concept">
+        <div class="callout-title">Why Broadcast at First?</div>
+        Before getting an IP, a client has no IP of its own and doesn't know the DHCP server's address, so <code>DHCPDISCOVER</code> uses broadcast.
+      </div>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>#</th><th>Problem</th><th>Solution</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td>How many usable host IPs are in <code>192.168.10.0/27</code>?</td>
+              <td><code>32 - 27 = 5</code> host bits &rarr; <code>2<sup>5</sup> - 2 = 30</code> usable addresses.</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td>Why does NAT break peer-to-peer incoming connections?</td>
+              <td>NAT translation entries are created dynamically on outbound traffic, so unsolicited external packets lack a mapping.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+            `
           }
-        ]
+                ]
       },
 
       ch5: {
@@ -1129,6 +1547,10 @@
             heading: "5.1 Introduction",
             html: `
               <p>The control plane configures forwarding tables across routers via either <strong>per-router control</strong> (distributed routing protocols running on each router) or <strong>logically centralized control</strong> (an SDN controller computing and installing flow tables).</p>
+<div class="callout callout-example">
+        <div class="callout-title">Distributed vs. Centralized</div>
+        <strong>OSPF/BGP</strong> run algorithms on every router; <strong>SDN</strong> computes global paths centrally and pushes rules to switches.
+      </div>
             `
           },
           {
@@ -1154,6 +1576,10 @@
                 <div class="callout-title">Concept: Dijkstra's Algorithm</div>
                 Each router computes the shortest path to every other node by iteratively selecting the closest unvisited node and relaxing its neighbors.
               </div>
+<div class="callout callout-example">
+        <div class="callout-title">Exam Checklist</div>
+        Use <strong>Link-State</strong> when every router needs the full graph; use <strong>Distance-Vector</strong> when neighbors only exchange cost vectors. Always verify edge weights are non-negative for Dijkstra.
+      </div>
             `
           },
           {
@@ -1162,6 +1588,10 @@
             heading: "5.3 Intra-AS Routing in the Internet: OSPF",
             html: `
               <p>To scale to billions of hosts, routers are grouped into <strong>Autonomous Systems (ASes)</strong>. Within an AS, <strong>OSPF (Open Shortest Path First)</strong> uses link-state flooding over IP, supports multiple equal-cost paths, authentication, and hierarchical areas (backbone area 0 plus local areas).</p>
+<ul>
+        <li><strong>Area 0 (Backbone):</strong> Connects all non-backbone areas to keep LSA flooding bounded.</li>
+        <li><strong>Cost metric:</strong> Typically inversely proportional to link bandwidth (<code>reference_bw / link_bw</code>).</li>
+      </ul>
             `
           },
           {
@@ -1170,6 +1600,17 @@
             heading: "5.4 Routing Among the ISPs: BGP",
             html: `
               <p><strong>BGP (Border Gateway Protocol)</strong> is the de facto inter-AS routing protocol. It advertises reachability to CIDR prefixes along with path attributes (<code>AS-PATH</code>, <code>NEXT-HOP</code>). Routers apply <strong>policy-based</strong> route selection: local preference &rarr; shortest AS-PATH &rarr; closest NEXT-HOP (<em>hot-potato routing</em>) &rarr; BGP identifier. BGP also enables <strong>IP-Anycast</strong> for CDNs and DNS root servers.</p>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Session Type</th><th>Between</th><th>Key Rule</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>eBGP</strong></td><td>Different ASes</td><td>Exchanges routes across ISP/org boundaries</td></tr>
+            <tr><td><strong>iBGP</strong></td><td>Same AS</td><td>Distributes learned external routes internally</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -1178,6 +1619,45 @@
             heading: "5.5 The SDN Control Plane",
             html: `
               <p>An SDN control plane separates <em>network control applications</em> (routing, access control, load balancing) from the <em>control-plane platform</em> via northbound APIs, and communicates with controlled switches via southbound protocols such as <strong>OpenFlow</strong>.</p>
+<ul>
+        <li><strong>Northbound API:</strong> Apps express intents (firewall, traffic engineering, load balancing).</li>
+        <li><strong>Southbound API:</strong> Controller installs/updates flow entries (e.g., OpenFlow).</li>
+      </ul>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Aspect</th><th>Traditional Per-Router</th><th>SDN Centralized</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Control Logic</strong></td><td>Distributed OSPF/BGP on each router</td><td>Logically centralized controller</td></tr>
+            <tr><td><strong>Policy Updates</strong></td><td>CLI/protocol-specific per vendor</td><td>Programmable flow-table rules</td></tr>
+          </tbody>
+        </table>
+      </div>
+            `
+          },
+          {
+            id: "ch5-2-2",
+            tocLabel: "5.2.2 Poisoned Reverse & Loops",
+            heading: "5.2.2 Distance-Vector Convergence: Split Horizon & Poisoned Reverse",
+            html: `
+              <p>In distance-vector routing, when a link cost increases, naive updates can cause <strong>count-to-infinity</strong> loops. <strong>Poisoned reverse</strong> advertises &infin; to a neighbor for destinations routed through that neighbor (though multi-node loops can still occur).</p>
+<div class="callout callout-example">
+        <div class="callout-title">Why Loops Happen</div>
+        If node A routes through B and B's table is stale, A and B can bounce increasing costs back and forth until reaching &infin; (or a small max hop limit).
+      </div>
+            `
+          },
+          {
+            id: "ch5-4-3",
+            tocLabel: "5.4.3 BGP Route Selection",
+            heading: "5.4.3 BGP Decision Process &amp; Customer-Provider Economics",
+            html: `
+              <p>ASes typically apply <em>valley-free</em> routing: export customer routes to everyone, but do not transit traffic between two transit providers or two peers.</p>
+<div class="callout callout-concept">
+        <div class="callout-title">Money Follows Policy</div>
+        ASes prefer <strong>customer</strong> routes (paid) &gt; <strong>peer</strong> routes (free) &gt; <strong>provider</strong> routes (costs money).
+      </div>
             `
           },
           {
@@ -1186,6 +1666,10 @@
             heading: "5.6 ICMP: The Internet Control Message Protocol",
             html: `
               <p><strong>ICMP</strong> carries network-layer error reports and diagnostic messages directly inside IP datagrams—powering tools like <code>ping</code> (Echo Request/Reply) and <code>traceroute</code> (TTL Expired messages).</p>
+<div class="callout callout-example">
+        <div class="callout-title">Common ICMP Types</div>
+        Type 8/0 (Echo Request/Reply for <code>ping</code>), Type 11 (Time Exceeded for <code>traceroute</code>), Type 3 (Destination Unreachable).
+      </div>
             `
           },
           {
@@ -1194,11 +1678,40 @@
             heading: "5.7 Network Management: SNMP, MIB, and NETCONF/YANG",
             html: `
               <p>Administrators monitor and configure devices using the <strong>Management Information Base (MIB)</strong> and protocols like <strong>SNMP</strong> (monitoring/traps) and modern <strong>NETCONF/YANG</strong> (transactional XML/JSON configuration management).</p>
+<ul>
+        <li><strong>SNMP:</strong> Polling (<code>GET</code>) + event traps; great for telemetry.</li>
+        <li><strong>NETCONF/YANG:</strong> Structured schemas + atomic commit/rollback for automation.</li>
+      </ul>
+            `
+          },
+
+          {
+            id: "ch5-4-6",
+            tocLabel: "5.4.6 Obtaining Internet Presence",
+            heading: "5.4.6 Putting the Pieces Together: Obtaining Internet Presence",
+            html: `
+              <p>An organization going online registers a domain name and authoritative DNS records, acquires a CIDR IP block (or uses provider-allocated space), and connects via single-homed or multi-homed ISP links with BGP routing policies.</p>
+<div class="callout callout-example">
+        <div class="callout-title">Launch Checklist</div>
+        Register domain &rarr; delegate <code>NS</code> records &rarr; obtain IP prefix &rarr; configure peering/transit &amp; RPKI route origin validation.
+      </div>
+            `
+          },
+          {
+            id: "ch5-7-2",
+            tocLabel: "5.7.2 NETCONF & YANG",
+            heading: "5.7.2 Network Configuration: NETCONF and YANG",
+            html: `
+              <p><strong>YANG</strong> models device configuration and state data hierarchically, while <strong>NETCONF</strong> transports atomic configuration transactions, validation, and rollbacks over SSH/TLS.</p>
+<div class="callout callout-concept">
+        <div class="callout-title">Why Atomic Transactions Matter</div>
+        Pushing partial CLI edits across hundreds of routers can blackhole traffic; NETCONF validates and rolls back cleanly on error.
+      </div>
             `
           },
           {
             id: "ch5-8",
-            tocLabel: "5.8 Summary & Review",
+            tocLabel: "5.8 Summary",
             heading: "5.8 Summary &amp; Review",
             html: `
               <div class="callout callout-example">
@@ -1209,7 +1722,7 @@
           },
           {
             id: "ch5-9",
-            tocLabel: "5.9 Routing Algorithm Comparison Details",
+            tocLabel: "5.9",
             heading: "5.9 Routing Algorithm Comparison Details",
             html: `
               <div class="doc-table-wrap">
@@ -1230,7 +1743,7 @@
           },
           {
             id: "ch5-10",
-            tocLabel: "5.10 BGP Path Attributes Deep Dive",
+            tocLabel: "5.10",
             heading: "5.10 BGP Path Attributes Deep Dive",
             html: `
               <ul>
@@ -1240,9 +1753,28 @@
                 <li><strong>MED (Multi-Exit Discriminator):</strong> Tells external neighbors which entry point into an AS is preferred (lower = preferred).</li>
                 <li><strong>COMMUNITY:</strong> Tags applied to routes for policy-based grouping and filtering.</li>
               </ul>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>#</th><th>Problem</th><th>Solution</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td>Why does BGP use policy-based selection instead of pure shortest-path?</td>
+              <td>ISPs optimize business relationships (customer &gt; peer &gt; provider) and traffic engineering, not just hop count.</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td>Which ICMP message powers <code>traceroute</code>?</td>
+              <td>Time Exceeded (Type 11) from intermediate routers when TTL reaches 0.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
             `
           }
-        ]
+                ]
       },
 
       ch6: {
@@ -1257,6 +1789,22 @@
             heading: "6.1 Introduction to the Link Layer",
             html: `
               <p>The link layer transfers network-layer datagrams encapsulated in <strong>frames</strong> across a single physical link between adjacent nodes, implemented largely in hardware inside the Network Interface Card (NIC).</p>
+<div class="callout callout-example">
+        <div class="callout-title">Scope of Layer 2</div>
+        Unlike IP (end-to-end across networks), link-layer framing and reliability apply to <strong>one hop</strong> (host &rarr; switch, host &rarr; AP, router &rarr; router).
+      </div>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Link Service</th><th>Description</th><th>Typical Presence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Framing</strong></td><td>Encapsulate datagram with preamble/flags</td><td>All link layers</td></tr>
+            <tr><td><strong>Link Access (MAC)</strong></td><td>Coordinate shared medium access</td><td>WiFi, classic Ethernet</td></tr>
+            <tr><td><strong>Reliable Delivery</strong></td><td>ACKs/retransmissions on noisy links</td><td>WiFi (common), wired Ethernet (rare)</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -1269,6 +1817,18 @@
                 <li><strong>Internet Checksum:</strong> 16-bit 1s complement sum used in transport/network headers.</li>
                 <li><strong>CRC (Cyclic Redundancy Check):</strong> Polynomial division using an <code>(r+1)</code>-bit generator <code>G</code>; widely used in Ethernet and WiFi for strong burst-error detection.</li>
               </ul>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Method</th><th>Strength</th><th>Typical Use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Parity (1D/2D)</strong></td><td>Very cheap; 2D fixes 1-bit errors</td><td>Memory / basic links</td></tr>
+            <tr><td><strong>Checksum</strong></td><td>Fast software add</td><td>TCP/UDP/IP headers</td></tr>
+            <tr><td><strong>CRC</strong></td><td>Strong burst-error detection</td><td>Ethernet &amp; WiFi frames</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -1287,6 +1847,22 @@
                 <div class="callout-title">Concept: CSMA/CD Collision Handling</div>
                 Before sending, a node listens to the channel (carrier sense). If idle, it transmits; if a collision is detected, it stops and waits a random backoff time before retrying (binary exponential backoff).
               </div>
+<div class="callout callout-example">
+        <div class="callout-title">Backoff Intuition</div>
+        After <code>k</code> collisions, pick <code>K &isin; {0, 1, &hellip;, 2<sup>k</sup>&minus;1}</code> slots and wait <code>K &times; 512</code> bit times (classic Ethernet) to reduce repeated collisions.
+      </div>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>MAC Family</th><th>Examples</th><th>Best Environment</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Channel Partitioning</strong></td><td>TDMA, FDMA, CDMA</td><td>Steady, predictable traffic</td></tr>
+            <tr><td><strong>Random Access</strong></td><td>ALOHA, CSMA/CD, CSMA/CA</td><td>Bursty, asynchronous nodes</td></tr>
+            <tr><td><strong>Taking Turns</strong></td><td>Polling, Token Passing</td><td>Bounded latency / controlled master</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -1300,6 +1876,10 @@
                 <li><strong>Link-Layer Switches:</strong> Plug-and-play, <em>self-learning</em> devices that inspect MAC addresses, filter frames, and forward only to the required interface—eliminating collisions.</li>
                 <li><strong>VLANs:</strong> Logically partition a physical switch into multiple isolated broadcast domains using IEEE 802.1Q frame tags.</li>
               </ul>
+<div class="callout callout-example">
+        <div class="callout-title">Switch Forwarding Rule</div>
+        If destination MAC is in the table &rarr; unicast out that port (unless it's the ingress port). If unknown &rarr; flood all other ports.
+      </div>
             `
           },
           {
@@ -1308,6 +1888,41 @@
             heading: "6.5 Link Virtualization: MPLS",
             html: `
               <p><strong>Multiprotocol Label Switching (MPLS)</strong> inserts a fixed-length label between link and network headers so label-switched routers forward frames at high speed and support traffic engineering and VPNs.</p>
+<div class="callout callout-concept">
+        <div class="callout-title">Label Swapping Advantage</div>
+        Routers inspect a short fixed label instead of running longest-prefix IP lookup on every packet.
+      </div>
+            `
+          },
+          {
+            id: "ch6-3-2",
+            tocLabel: "6.3.2–6.3.3 ALOHA & Efficiency",
+            heading: "6.3.2–6.3.3 Slotted ALOHA and CSMA Efficiency",
+            html: `
+              <p>For <code>N</code> active nodes with transmission probability <code>p</code>, slotted ALOHA maximum efficiency is <code>1/e &approx; 0.37</code> (pure ALOHA is <code>1/(2e) &approx; 0.18</code>).</p>
+<div class="formula-box">
+        Efficiency<sub>slotted ALOHA</sub> = p(1 &minus; p)<sup>N&minus;1</sup> &nbsp;&rarr;&nbsp; max &approx; 0.368
+      </div>
+            `
+          },
+          {
+            id: "ch6-4-4",
+            tocLabel: "6.4.4 Switch vs. Router",
+            heading: "6.4.4 Link-Layer Switches vs. Routers",
+            html: `
+              <p>Switches are plug-and-play Layer 2 devices bounded by Spanning Tree (to prevent broadcast loops) and VLANs; routers are Layer 3 devices with hierarchical addressing that contain broadcast domains and compute shortest/policy paths.</p>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Property</th><th>Layer 2 Switch</th><th>Layer 3 Router</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Addressing</strong></td><td>MAC (flat)</td><td>IP (hierarchical)</td></tr>
+            <tr><td><strong>Broadcast Domain</strong></td><td>Single LAN / VLAN</td><td>Separates subnets</td></tr>
+            <tr><td><strong>Setup</strong></td><td>Plug-and-play self-learning</td><td>Configured subnets &amp; routing</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -1316,6 +1931,10 @@
             heading: "6.6 Data Center Networking",
             html: `
               <p>Modern cloud data centers use hierarchical switch topologies (Top-of-Rack, Aggregation, Core) and load balancers to deliver high bisection bandwidth and low latency across tens of thousands of servers.</p>
+<ul>
+        <li><strong>ECMP:</strong> Spreads flows across parallel spine/leaf paths to avoid hot spots.</li>
+        <li><strong>Clos / Leaf-Spine:</strong> Predictable low hop count for east-west cloud traffic.</li>
+      </ul>
             `
           },
           {
@@ -1324,6 +1943,10 @@
             heading: "6.7 Retrospective: A Day in the Life of a Web Page Request",
             html: `
               <p>Loading a single webpage ties together every layer: <strong>DHCP</strong> assigns an IP &rarr; <strong>ARP</strong> finds the gateway MAC &rarr; <strong>DNS</strong> resolves the hostname &rarr; <strong>TCP 3-way handshake</strong> opens a connection &rarr; <strong>HTTP GET/response</strong> delivers the page over Ethernet/WiFi frames routed via OSPF and BGP.</p>
+<div class="callout callout-example">
+        <div class="callout-title">Debugging Order</div>
+        When a browser fails to load a site, check bottom-up: Link/WiFi &rarr; DHCP IP &rarr; Gateway ARP/ping &rarr; DNS lookup &rarr; TCP/TLS handshake &rarr; HTTP status.
+      </div>
             `
           },
           {
@@ -1339,7 +1962,7 @@
           },
           {
             id: "ch6-9",
-            tocLabel: "6.9 Error Detection Details (CRC)",
+            tocLabel: "6.9",
             heading: "6.9 Error Detection Details: CRC",
             html: `
               <p><strong>CRC (Cyclic Redundancy Check)</strong> treats the data stream as coefficients of a polynomial. The sender and receiver agree on a generator polynomial <code>G</code> of degree <code>r</code> (<code>r+1</code> bits). The sender appends <code>r</code> zero bits to the message <code>D</code>, divides by <code>G</code> using modulo-2 arithmetic (XOR), and appends the remainder (the <em>Frame Check Sequence, FCS</em>) to the frame.</p>
@@ -1347,11 +1970,15 @@
                 Transmitted bits = D × 2<sup>r</sup> XOR (remainder of D × 2<sup>r</sup> ÷ G)
               </div>
               <p>The receiver divides the received frame (data + FCS) by <code>G</code>; if the remainder is zero, the frame is assumed error-free. CRC detects all burst errors of length ≤ r, all odd-numbered bit errors, and most longer burst errors.</p>
+<div class="callout callout-example">
+        <div class="callout-title">XOR Division Rule</div>
+        In modulo-2 arithmetic, subtraction = addition = XOR (no carries or borrows).
+      </div>
             `
           },
           {
             id: "ch6-10",
-            tocLabel: "6.10 Ethernet Frame & Switch Learning",
+            tocLabel: "6.10",
             heading: "6.10 Ethernet Frame Format and Switch Self-Learning",
             html: `
               <p><strong>Ethernet frames</strong> use a connectionless, unreliable service: no ACKs, no retransmission at the link layer. A standard frame includes preamble, destination MAC (6 bytes), source MAC (6 bytes), EtherType/length, payload (46–1500 bytes), and FCS (4 bytes). IEEE 802.1Q adds a 4-byte VLAN tag.</p>
@@ -1359,17 +1986,114 @@
                 <div class="callout-title">Concept: Switch Self-Learning</div>
                 A switch inspects the source MAC of every incoming frame and records which port that MAC is on. It then forwards frames only out the port leading to the destination MAC, flooding unknown destinations out all ports except the receiving one. This eliminates collisions on switched Ethernet.
               </div>
+<ul>
+        <li><strong>Aging timer:</strong> Clears stale MAC entries if a device moves or disconnects.</li>
+        <li><strong>Full-duplex switching:</strong> Dedicated TX/RX paths mean modern switched Ethernet rarely needs CSMA/CD.</li>
+      </ul>
             `
           },
           {
             id: "ch6-11",
-            tocLabel: "6.11 VLANs & Trunking",
+            tocLabel: "6.11",
             heading: "6.11 VLANs and 802.1Q Trunking",
             html: `
               <p><strong>VLANs</strong> logically partition a single physical switch into multiple isolated broadcast domains. Frames crossing trunk links between switches carry an 802.1Q tag with a VLAN ID (12 bits, supporting up to 4094 VLANs). Access ports belong to one VLAN and send/receive untagged frames; trunk ports carry tagged frames for multiple VLANs.</p>
+<div class="callout callout-example">
+        <div class="callout-title">Native VLAN Note</div>
+        On 802.1Q trunks, frames belonging to the <em>native VLAN</em> are often sent untagged; both ends must agree on the native VLAN ID to avoid leaks/mismatches.
+      </div>
+            `
+          },
+          {
+            id: "ch6-12",
+            tocLabel: "6.12",
+            heading: "6.12 ARP: Address Resolution Protocol Operation",
+            html: `
+              <p><strong>ARP</strong> resolves a known IPv4 address to an unknown MAC address on the same LAN. The sender broadcasts an <code>ARP Request</code> ("Who has X.X.X.X? Tell me your MAC address.") and the target host unicasts an <code>ARP Reply</code> with its MAC address. Hosts cache mappings in an <strong>ARP table</strong> to avoid repeated broadcasts.</p>
+              <ul>
+                <li><strong>ARP cache entry:</strong> (IP address, MAC address, TTL). Entries expire after a few minutes to handle moved hosts.</li>
+                <li><strong>Gratuitous ARP:</strong> A host broadcasts its own IP-to-MAC mapping to update other hosts' caches (used after interface changes or to detect IP conflicts).</li>
+                <li><strong>Proxy ARP:</strong> A router answers ARP requests on behalf of hosts on other networks, useful in some legacy topologies.</li>
+              </ul>
+<div class="callout callout-concept">
+        <div class="callout-title">Security Note</div>
+        ARP has no authentication, so forged replies cause <strong>ARP spoofing / poisoning</strong> (MITM on a LAN). Dynamic ARP Inspection (DAI) mitigates this on managed switches.
+      </div>
+            `
+          },
+          {
+            id: "ch6-13",
+            tocLabel: "6.13",
+            heading: "6.13 Ethernet Frame Fields and MAC Address Types",
+            html: `
+              <p>A standard <strong>Ethernet II frame</strong> consists of:</p>
+              <ul>
+                <li><strong>Preamble (7 bytes) + SFD (1 byte):</strong> Synchronizes receiver clocks and marks frame start.</li>
+                <li><strong>Destination MAC (6 bytes):</strong> Unicast (one NIC), multicast (group), or broadcast (FF-FF-FF-FF-FF-FF).</li>
+                <li><strong>Source MAC (6 bytes):</strong> Sender's NIC address.</li>
+                <li><strong>EtherType / Length (2 bytes):</strong> Identifies the encapsulated protocol (e.g., 0x0800 IPv4, 0x0806 ARP, 0x86DD IPv6).</li>
+                <li><strong>Payload (46–1500 bytes):</strong> IP packet or other higher-layer data. Short frames are padded to 46 bytes.</li>
+                <li><strong>FCS (4 bytes):</strong> CRC-32 error-detection field computed over all preceding fields.</li>
+              </ul>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: MAC Address Types</div>
+                The least-significant bit of the first byte distinguishes unicast (0) from multicast (1). The broadcast address FF-FF-FF-FF-FF-FF is delivered to every NIC on the LAN.
+              </div>
+<div class="callout callout-example">
+        <div class="callout-title">Minimum Frame Size</div>
+        64 bytes minimum (header + payload + FCS) ensures senders can detect collisions before the frame finishes transmitting on half-duplex links.
+      </div>
+            `
+          },
+          {
+            id: "ch6-14",
+            tocLabel: "6.14",
+            heading: "6.14 Practice Problems &amp; Solutions",
+            html: `
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>#</th><th>Problem</th><th>Solution</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>1</strong></td>
+                      <td>Compute the CRC remainder (CRC-3) for message 11010011 using generator G = 1011.</td>
+                      <td>Append r = 3 zero bits to D (deg(G) = 3), divide by G using modulo-2 (XOR) division; the remainder is the 3-bit CRC appended to the frame (note: IEEE 802.3 Ethernet CRC-32 uses a 33-bit generator polynomial).</td>
+                    </tr>
+                    <tr>
+                      <td><strong>2</strong></td>
+                      <td>A switch receives a frame with unknown destination MAC. What does it do?</td>
+                      <td>It floods the frame out all ports except the receiving port, then learns the source MAC on the receiving port.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>3</strong></td>
+                      <td>Why does ARP use broadcast for the request but unicast for the reply?</td>
+                      <td>The sender does not know the target's MAC address (so it must reach everyone on the LAN); the target knows the sender's MAC from the request header and can reply directly.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: "ch6-15",
+            tocLabel: "6.15",
+            heading: "6.15 Chapter 6 Quick-Reference Summary",
+            html: `
+              <div class="callout callout-example">
+                <div class="callout-title">Chapter 6 Cheat Sheet</div>
+                <ul>
+                  <li><strong>IP vs. MAC:</strong> IP addresses stay end-to-end; MAC addresses change hop-by-hop.</li>
+                  <li><strong>CSMA/CD:</strong> Listen before talk; on collision, jam + binary exponential backoff.</li>
+                  <li><strong>Switch:</strong> Self-learning MAC table; forwards only to destination port; floods unknowns.</li>
+                  <li><strong>VLAN (802.1Q):</strong> 12-bit VLAN ID, up to 4094 VLANs; trunk carries tagged frames.</li>
+                  <li><strong>CRC:</strong> Detects burst errors ≤ r bits; sender appends FCS remainder.</li>
+                </ul>
+              </div>
             `
           }
-        ]
+                ]
       },
 
       ch7: {
@@ -1384,6 +2108,21 @@
             heading: "7.1 Introduction",
             html: `
               <p>Wireless networks consist of wireless hosts, base stations (access points or cell towers), and wireless links operating in either <em>infrastructure</em> mode or <em>ad hoc</em> mode.</p>
+<div class="callout callout-example">
+        <div class="callout-title">Infrastructure vs. Ad Hoc</div>
+        <strong>Infrastructure</strong> routes through an AP or base station; <strong>ad hoc / mesh</strong> nodes forward directly for one another.
+      </div>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Mode</th><th>Central Coordinator?</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Infrastructure</strong></td><td>Yes (AP / base station)</td><td>Home WiFi, 4G/5G cellular</td></tr>
+            <tr><td><strong>Ad Hoc / Mesh</strong></td><td>No (peer forwarding)</td><td>MANET, sensor mesh</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -1392,6 +2131,10 @@
             heading: "7.2 Wireless Links and Network Characteristics",
             html: `
               <p>Compared to wired links, wireless channels experience decreasing signal strength (path loss), multipath propagation, interference, and the <strong>hidden-terminal problem</strong>. <strong>CDMA (Code Division Multiple Access)</strong> encodes each user's bits with a unique orthogonal chip code so multiple users can transmit simultaneously on the same frequency.</p>
+<ul>
+        <li><strong>SNR &amp; rate adaptation:</strong> Weak signal/interference forces lower modulation/coding rates, cutting throughput.</li>
+        <li><strong>Hidden terminal:</strong> A and C both reach AP B, so neither hears the other and both collide at B.</li>
+      </ul>
             `
           },
           {
@@ -1404,6 +2147,18 @@
                 <div class="callout-title">Concept: CSMA/CA vs. CSMA/CD</div>
                 In wireless, a node cannot listen while transmitting (collision detection is impractical). CSMA/CA avoids collisions instead: it senses the medium, waits a random backoff, and optionally uses RTS/CTS to reserve the channel before sending data.
               </div>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Mechanism</th><th>Ethernet (802.3)</th><th>WiFi (802.11)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Contention</strong></td><td>CSMA/CD</td><td>CSMA/CA</td></tr>
+            <tr><td><strong>Link ACK</strong></td><td>Usually no</td><td>Mandatory for unicast data</td></tr>
+            <tr><td><strong>Channel Reservation</strong></td><td>No</td><td>Optional RTS/CTS</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -1415,6 +2170,18 @@
                 <li><strong>4G LTE:</strong> All-IP packet-switched architecture featuring base stations (eNodeB), Serving/PDN Gateways (S-GW/P-GW), Mobility Management Entity (MME), and Home Subscriber Server (HSS).</li>
                 <li><strong>5G:</strong> Introduces millimeter-wave (mmWave) frequencies, massive MIMO, beamforming, network slicing, and ultra-low latency for eMBB, mMTC, and URLLC use cases.</li>
               </ul>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>5G Pillar</th><th>Target</th><th>Example Workload</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>eMBB</strong></td><td>High throughput</td><td>4K/8K video, AR/VR</td></tr>
+            <tr><td><strong>URLLC</strong></td><td>Ultra-low latency &amp; reliability</td><td>Industrial control, V2X</td></tr>
+            <tr><td><strong>mMTC</strong></td><td>Massive device density</td><td>Smart meters, sensors</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -1423,6 +2190,45 @@
             heading: "7.5 Mobility Management: Principles",
             html: `
               <p>A mobile device has a permanent <em>home network</em> and temporarily attaches to a <em>visited network</em>. Routing to the mobile device relies on either <strong>indirect routing</strong> (tunneling through the home network, causing triangle routing) or <strong>direct routing</strong> (the correspondent learns the visited care-of address directly).</p>
+<div class="callout callout-example">
+        <div class="callout-title">Triangle Routing</div>
+        In indirect routing, packets from correspondent &rarr; Home Agent &rarr; mobile node take a detour, adding latency compared to direct routing.
+      </div>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Approach</th><th>Path</th><th>Trade-off</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Indirect Routing</strong></td><td>Correspondent &rarr; Home Agent &rarr; Mobile</td><td>Simpler, triangle-routing delay</td></tr>
+            <tr><td><strong>Direct Routing</strong></td><td>Correspondent &rarr; Foreign/CoA &rarr; Mobile</td><td>Optimal path, location-update overhead</td></tr>
+          </tbody>
+        </table>
+      </div>
+            `
+          },
+          {
+            id: "ch7-2-1",
+            tocLabel: "7.2.1 Fading & Hidden Terminal",
+            heading: "7.2.1 Path Loss, Multipath Fading, and Exposed Terminals",
+            html: `
+              <p>Beyond the <strong>hidden terminal</strong> (out-of-range senders colliding at the AP), the <strong>exposed terminal</strong> occurs when a sender unnecessarily defers because its neighbor is transmitting to a different receiver.</p>
+<div class="callout callout-concept">
+        <div class="callout-title">Exposed Terminal Fix</div>
+        If transmitter A is sending to B and C wants to send to D (outside B's range), deferring wastes airtime; coordination/RTS-CTS awareness helps.
+      </div>
+            `
+          },
+          {
+            id: "ch7-5-2",
+            tocLabel: "7.5.2 Mobile IP Agents",
+            heading: "7.5.2 Mobile IP: Home Agent, Foreign Agent, and Care-of Address",
+            html: `
+              <p>In indirect routing, a <strong>Home Agent</strong> intercepts packets addressed to the permanent home address and tunnels them to the mobile node's <strong>care-of address</strong> in the visited network.</p>
+<ul>
+        <li><strong>Home Agent:</strong> Anchor in the home network maintaining the mobile node's current care-of address.</li>
+        <li><strong>Care-of Address (CoA):</strong> Routable address in the visited network (foreign agent CoA or co-located CoA).</li>
+      </ul>
             `
           },
           {
@@ -1431,6 +2237,9 @@
             heading: "7.6 Mobility Management in Practice",
             html: `
               <p>In 4G/5G cellular networks, mobility is handled seamlessly through GTP tunneling between base stations and gateways during <strong>handovers</strong>, preserving active TCP sessions as users move across cell towers.</p>
+<ul>
+        <li><strong>Make-before-break / handover:</strong> Coordinates radio measurement reports and tunnel updates to minimize packet loss.</li>
+      </ul>
             `
           },
           {
@@ -1439,11 +2248,28 @@
             heading: "7.7 Wireless and Mobility: Impact on Higher-Layer Protocols",
             html: `
               <p>Because classic TCP interprets any packet loss as network congestion, wireless bit errors or brief handover drops can unnecessarily cut TCP's congestion window in half. Techniques like link-layer ARQ, split-connection approaches, and QUIC connection migration mitigate this impact.</p>
+<div class="callout callout-example">
+        <div class="callout-title">Practical Takeaway</div>
+        For mobile clients, <strong>QUIC</strong> avoids TCP's 4-tuple tie by using a Connection ID, keeping sessions alive across WiFi &rarr; 5G switches.
+      </div>
+            `
+          },
+
+          {
+            id: "ch7-4-2",
+            tocLabel: "7.4.2 5G Architecture & Slicing",
+            heading: "7.4.2 5G Core, RAN, and Network Slicing",
+            html: `
+              <p>5G decouples control and user planes in a service-based core and uses <strong>network slicing</strong> to isolate virtualized slices for eMBB (high throughput), URLLC (ultra-low latency), and mMTC (massive IoT).</p>
+<div class="callout callout-concept">
+        <div class="callout-title">CUPS (Control &amp; User Plane Separation)</div>
+        Lets operators scale signaling independently from high-bandwidth data planes and place UPF closer to the edge.
+      </div>
             `
           },
           {
             id: "ch7-8",
-            tocLabel: "7.8 Summary & Review",
+            tocLabel: "7.8 Summary",
             heading: "7.8 Summary &amp; Review",
             html: `
               <div class="callout callout-example">
@@ -1454,24 +2280,111 @@
           },
           {
             id: "ch7-9",
-            tocLabel: "7.9 CDMA Encoding Detail",
+            tocLabel: "7.9",
             heading: "7.9 CDMA Encoding Detail",
             html: `
               <p><strong>CDMA</strong> assigns each user a unique <em>chip sequence</em> (orthogonal code) of length N. To send bit +1, the user transmits its chip sequence; to send bit –1, it transmits the negation. The receiver correlates the sum of all signals with the target user's chip sequence; because codes are orthogonal, only the target user's contribution adds constructively while others cancel to near zero.</p>
               <div class="formula-box">
                 Received = Σ<sub>i</sub> (b<sub>i</sub> × c<sub>i</sub>) + noise &nbsp;&nbsp;|&nbsp;&nbsp; Decode user k: Received · c<sub>k</sub> / N ≈ b<sub>k</sub>
               </div>
+<div class="callout callout-example">
+        <div class="callout-title">Orthogonality Check</div>
+        If two codes <code>c<sub>1</sub></code> and <code>c<sub>2</sub></code> have dot product <code>0</code>, multiplying the sum by <code>c<sub>1</sub></code> cancels <code>c<sub>2</sub></code>'s signal.
+      </div>
             `
           },
           {
             id: "ch7-10",
-            tocLabel: "7.10 802.11 Frame & RTS/CTS",
+            tocLabel: "7.10",
             heading: "7.10 802.11 Frame Exchange and RTS/CTS",
             html: `
               <p>Before transmitting a data frame, an 802.11 station may send a short <strong>RTS (Request to Send)</strong> frame; the AP replies with a <strong>CTS (Clear to Send)</strong> frame containing a duration field. Nearby stations hearing either frame defer transmission for the stated duration, reserving the medium and solving the hidden-terminal problem. After the data frame, the receiver sends an <strong>ACK</strong>; if the sender does not receive the ACK within a timeout, it assumes collision or error and retries with backoff.</p>
+<div class="callout callout-concept">
+        <div class="callout-title">NAV (Network Allocation Vector)</div>
+        Stations read the duration field in RTS/CTS/Data frames and set their NAV timer so they stay quiet until the exchange finishes.
+      </div>
+            `
+          },
+          {
+            id: "ch7-11",
+            tocLabel: "7.11",
+            heading: "7.11 802.11 Frame Types and Management Operations",
+            html: `
+              <p>IEEE 802.11 frames are divided into three categories:</p>
+              <ul>
+                <li><strong>Management frames:</strong> Beacon (AP advertises the BSS), Association Request/Response (station joins AP), Reassociation, Authentication, Disassociation, Deauthentication.</li>
+                <li><strong>Control frames:</strong> RTS, CTS, ACK — used to reserve the medium and acknowledge frame reception.</li>
+                <li><strong>Data frames:</strong> Carry upper-layer payload; can have up to four address fields (TA, RA, DA, SA) to support AP-to-router forwarding and address translation.</li>
+              </ul>
+              <p>Timing parameters: <strong>SIFS</strong> (Short IFS, high priority) separates ACK/CTS from data; <strong>DIFS</strong> (DCF IFS, lower priority) is the minimum idle time before a station may contend.</p>
+<ul>
+        <li><strong>Beacon interval:</strong> AP periodically broadcasts SSID, supported rates, and security capabilities so clients can scan/roam.</li>
+      </ul>
+            `
+          },
+          {
+            id: "ch7-12",
+            tocLabel: "7.12",
+            heading: "7.12 Wireless Security: WPA2 and WPA3",
+            html: `
+              <ul>
+                <li><strong>WPA2:</strong> Uses AES-CCMP for confidentiality and integrity, with 802.1X/EAP enterprise authentication or PSK (pre-shared key) for personal mode. Vulnerable to KRACK (key reinstallation attack).</li>
+                <li><strong>WPA3:</strong> Introduces <strong>SAE (Simultaneous Authentication of Equals)</strong> replacing PSK handshake, forward secrecy, protected management frames, and stronger encryption for enterprise (192-bit mode).</li>
+              </ul>
+<div class="callout callout-example">
+        <div class="callout-title">Why SAE Matters</div>
+        Offline dictionary attacks against captured 4-way handshakes are much harder with WPA3's SAE key exchange.
+      </div>
+            `
+          },
+          {
+            id: "ch7-13",
+            tocLabel: "7.13",
+            heading: "7.13 Practice Problems &amp; Solutions",
+            html: `
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>#</th><th>Problem</th><th>Solution</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>1</strong></td>
+                      <td>Why does 802.11 use CSMA/CA instead of CSMA/CD?</td>
+                      <td>A wireless radio cannot listen while transmitting (its own signal dwarfs any collision), so collision detection is impractical; CSMA/CA avoids collisions via backoff and optional RTS/CTS.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>2</strong></td>
+                      <td>What is the purpose of RTS/CTS?</td>
+                      <td>Reserve the medium for the duration of a data transmission so nearby stations defer, mitigating the hidden-terminal problem.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>3</strong></td>
+                      <td>Compare indirect vs. direct routing in mobility.</td>
+                      <td>Indirect routing tunnels packets through the home network (triangle routing, suboptimal path); direct routing lets correspondents learn the care-of address (optimal, but requires location updates).</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: "ch7-14",
+            tocLabel: "7.14",
+            heading: "7.14 Chapter 7 Quick-Reference Summary",
+            html: `
+              <div class="callout callout-example">
+                <div class="callout-title">Chapter 7 Cheat Sheet</div>
+                <ul>
+                  <li><strong>802.11:</strong> BSS with AP; CSMA/CA (avoid, don't detect collisions); SIFS/DIFS timing; up to 4 address fields.</li>
+                  <li><strong>CDMA:</strong> Orthogonal chip sequences; decode by correlation with target user's code.</li>
+                  <li><strong>4G/5G:</strong> All-IP LTE; 5G adds mmWave, massive MIMO, beamforming, network slicing, URLLC.</li>
+                  <li><strong>Mobility:</strong> Indirect routing (triangle) vs. direct routing; handovers via GTP tunnels preserve active sessions.</li>
+                </ul>
+              </div>
             `
           }
-        ]
+                ]
       },
 
       ch8: {
@@ -1486,6 +2399,22 @@
             heading: "8.1 What Is Network Security?",
             html: `
               <p>Secure communication enforces four fundamental properties: <strong>Confidentiality</strong> (only authorized readers), <strong>Message Integrity</strong> (no undetected tampering), <strong>End-Point Authentication</strong> (verifying identity), and <strong>Operational Security</strong> (firewalls/IDS defending networks).</p>
+<div class="callout callout-example">
+        <div class="callout-title">Quick Mapping</div>
+        Encryption &rarr; confidentiality; MAC/signatures &rarr; integrity; certificates/challenges &rarr; authentication.
+      </div>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Security Goal</th><th>Primary Threat</th><th>Core Defense</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Confidentiality</strong></td><td>Eavesdropping / sniffing</td><td>Symmetric/AEAD encryption (AES-GCM)</td></tr>
+            <tr><td><strong>Integrity</strong></td><td>Tampering / MITM modification</td><td>HMAC, AEAD tags, digital signatures</td></tr>
+            <tr><td><strong>Authentication</strong></td><td>Spoofing / replay</td><td>Certificates, MFA, challenge-response</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -1504,6 +2433,10 @@
                 <div class="callout-title">Concept: Symmetric vs. Public-Key</div>
                 Symmetric-key is fast but requires both parties to already share a secret key. Public-key solves the key-distribution problem but is computationally expensive, so it is typically used only to exchange a symmetric session key.
               </div>
+<div class="callout callout-example">
+        <div class="callout-title">Hybrid Crypto in Practice</div>
+        Real protocols almost always use <strong>asymmetric crypto</strong> (or ECDHE) to agree on a key, then <strong>symmetric crypto</strong> (AES) to encrypt the stream.
+      </div>
             `
           },
           {
@@ -1516,6 +2449,18 @@
                 <li><strong>MAC (Message Authentication Code):</strong> Combines a message with a shared secret key before hashing (<code>H(m + s)</code>).</li>
                 <li><strong>Digital Signatures &amp; CAs:</strong> Signing a hash with a private key provides integrity and non-repudiation. <strong>Certification Authorities (CAs)</strong> issue signed digital certificates binding public keys to identities.</li>
               </ul>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Primitive</th><th>Needs Shared Key?</th><th>Provides</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Hash (SHA-256)</strong></td><td>No</td><td>Digest (no authenticity alone)</td></tr>
+            <tr><td><strong>HMAC</strong></td><td>Yes (symmetric)</td><td>Integrity + authentication</td></tr>
+            <tr><td><strong>Digital Signature</strong></td><td>No (private/public)</td><td>Integrity + auth + non-repudiation</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
@@ -1524,6 +2469,10 @@
             heading: "8.4 End-Point Authentication",
             html: `
               <p>To prevent <em>playback attacks</em>, authentication protocols include a one-time random value called a <strong>nonce</strong> (<code>R</code>) that the peer must encrypt or sign to prove liveness.</p>
+<div class="callout callout-example">
+        <div class="callout-title">Replay Defense</div>
+        A nonce must be fresh and unpredictable; otherwise an attacker can reuse an old response.
+      </div>
             `
           },
           {
@@ -1532,6 +2481,33 @@
             heading: "8.5 Securing E-Mail",
             html: `
               <p>Standards like <strong>PGP</strong> provide email confidentiality, integrity, and authentication by combining fast symmetric session keys (encrypting the message body) with public-key encryption (encrypting the session key) and digital signatures.</p>
+<ul>
+        <li><strong>End-to-end vs. hop-by-hop:</strong> TLS secures SMTP connections between hops, whereas PGP/S/MIME protects the message from sender to recipient.</li>
+      </ul>
+            `
+          },
+          {
+            id: "ch8-2-2",
+            tocLabel: "8.2.2 Modes & Block Ciphers",
+            heading: "8.2.2 Block Ciphers, IVs, and Authenticated Encryption",
+            html: `
+              <p>Identical plaintext blocks must not produce identical ciphertext blocks; modes like CBC use an Initialization Vector (IV), and modern protocols prefer <strong>AEAD</strong> (Authenticated Encryption with Associated Data, such as AES-GCM) for confidentiality plus integrity.</p>
+<div class="callout callout-concept">
+        <div class="callout-title">Never Reuse Nonces/IVs</div>
+        Reusing an IV/nonce with the same key in stream/GCM modes can leak plaintext relationships or forge tags.
+      </div>
+            `
+          },
+          {
+            id: "ch8-6-3",
+            tocLabel: "8.6.3 TLS Record Layer",
+            heading: "8.6.3 TLS Record Layer Framing and HMAC/AEAD",
+            html: `
+              <p>After the handshake, the TLS record layer fragments application data, appends sequence-number-bound integrity tags (preventing reordering/replay), encrypts records, and prepends a content-type/length header.</p>
+<div class="callout callout-example">
+        <div class="callout-title">Anti-Downgrade &amp; Replay</div>
+        Binding sequence numbers and AAD into AEAD stops attackers from dropping, reordering, or replaying TLS records.
+      </div>
             `
           },
           {
@@ -1540,6 +2516,10 @@
             heading: "8.6 Securing TCP Connections: TLS",
             html: `
               <p><strong>Transport Layer Security (TLS)</strong> runs above TCP (powering HTTPS) to deliver encryption, data integrity, and server (and optional client) authentication. The handshake negotiates cipher suites, exchanges certificates, derives symmetric session keys, and protects application records with MACs/AEAD.</p>
+<div class="callout callout-example">
+        <div class="callout-title">Forward Secrecy (ECDHE)</div>
+        Ephemeral Diffie-Hellman ensures past traffic cannot be decrypted even if a server's long-term private key is compromised later.
+      </div>
             `
           },
           {
@@ -1548,6 +2528,10 @@
             heading: "8.7 Network-Layer Security: IPsec and VPNs",
             html: `
               <p><strong>IPsec</strong> provides network-layer confidentiality, integrity, and authentication—most commonly using <strong>ESP (Encapsulation Security Payload)</strong> in <em>tunnel mode</em> to create encrypted Virtual Private Networks (VPNs) between branch offices.</p>
+<div class="callout callout-example">
+        <div class="callout-title">VPN Mental Model</div>
+        IPsec tunnel mode acts like an encrypted pipe between two gateways; inner IP headers stay hidden inside the outer tunnel packet.
+      </div>
             `
           },
           {
@@ -1556,11 +2540,25 @@
             heading: "8.8 Securing Wireless LANs and 4G/5G Cellular Networks",
             html: `
               <p>Modern WiFi uses <strong>WPA2 / WPA3</strong> for mutual authentication and strong AES-based frame encryption between stations and access points, while 4G/5G cellular networks authenticate SIM credentials and encrypt radio-interface traffic.</p>
+<ul>
+        <li><strong>Mutual auth:</strong> Protects users from rogue APs/base stations as well as protecting networks from unauthorized devices.</li>
+      </ul>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Standard</th><th>Key Exchange / Auth</th><th>Encryption</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>WPA2</strong></td><td>4-way handshake (PSK or 802.1X)</td><td>AES-CCMP</td></tr>
+            <tr><td><strong>WPA3</strong></td><td>SAE (forward secrecy) / 192-bit</td><td>AES-CCMP / GCMP</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
             id: "ch8-9",
-            tocLabel: "8.9 Firewalls & IDS",
+            tocLabel: "8.9",
             heading: "8.9 Operational Security: Firewalls and Intrusion Detection Systems",
             html: `
               <ul>
@@ -1568,11 +2566,23 @@
                 <li><strong>Application Gateways:</strong> Filter traffic based on application-layer data.</li>
                 <li><strong>IDS / IPS:</strong> Perform deep packet inspection (DPI) matching signatures or detecting traffic anomalies.</li>
               </ul>
+<div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Control</th><th>Main Action</th><th>Limitation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Stateless Filter</strong></td><td>Allow/drop by 5-tuple</td><td>Cannot track TCP state</td></tr>
+            <tr><td><strong>Stateful Firewall</strong></td><td>Tracks connection table</td><td>Struggles with encrypted payloads</td></tr>
+            <tr><td><strong>IDS / IPS</strong></td><td>Alerts / blocks patterns &amp; anomalies</td><td>False positives / evasion</td></tr>
+          </tbody>
+        </table>
+      </div>
             `
           },
           {
             id: "ch8-10",
-            tocLabel: "8.10 Summary & Review",
+            tocLabel: "8.10",
             heading: "8.10 Summary &amp; Review",
             html: `
               <div class="callout callout-example">
@@ -1583,15 +2593,19 @@
           },
           {
             id: "ch8-11",
-            tocLabel: "8.11 TLS Handshake Detail",
+            tocLabel: "8.11",
             heading: "8.11 TLS Handshake Detail",
             html: `
               <p>TLS 1.3 handshake (1-RTT): Client sends ClientHello with supported cipher suites and key-share; server replies with ServerHello, certificate, and Finished; client verifies certificate, derives session keys, and sends Finished. Application data is then encrypted with the derived symmetric keys. 0-RTT mode lets a returning client send data immediately using a pre-shared key (PSK) from a prior session, at the cost of replay-attack risk.</p>
+<div class="callout callout-concept">
+        <div class="callout-title">TLS 1.3 Speedup</div>
+        Dropping legacy RSA key transport and static DH cuts handshake latency to 1-RTT while enforcing forward secrecy.
+      </div>
             `
           },
           {
             id: "ch8-12",
-            tocLabel: "8.12 IPsec Modes & ESP",
+            tocLabel: "8.12",
             heading: "8.12 IPsec Modes: Transport vs. Tunnel",
             html: `
               <ul>
@@ -1599,9 +2613,98 @@
                 <li><strong>Tunnel mode:</strong> ESP encapsulates the entire original IP packet inside a new IP packet. Used for site-to-site VPNs where gateways encrypt traffic between networks.</li>
               </ul>
               <p>IPsec also provides AH (Authentication Header) for integrity and authentication without encryption, and IKE for automated key exchange.</p>
+<div class="callout callout-example">
+        <div class="callout-title">Choosing the Mode</div>
+        Site-to-site VPN between offices &rarr; <strong>Tunnel mode</strong>; host-to-host protection inside an already-routed subnet &rarr; <strong>Transport mode</strong>.
+      </div>
+            `
+          },
+          {
+            id: "ch8-13",
+            tocLabel: "8.13",
+            heading: "8.13 Entity Authentication: Challenge-Response",
+            html: `
+              <p>To prove identity without sending a password in the clear, the verifier sends a fresh <strong>nonce</strong> (challenge) and the prover signs or encrypts it with its secret/private key. A simple challenge-response exchange:</p>
+              <ol>
+                <li>Verifier &rarr; Prover: random nonce R.</li>
+                <li>Prover &rarr; Verifier: E<sub>K</sub>(R) (or H(K + R) with symmetric key).</li>
+                <li>Verifier decrypts/verifies and checks R matches the challenge it sent.</li>
+              </ol>
+              <p>Nonces prevent <strong>replay attacks</strong> where an attacker re-records and re-sends a previously captured valid message.</p>
+<div class="callout callout-concept">
+        <div class="callout-title">MitM Caveat</div>
+        Plain challenge-response without binding to an authenticated identity/channel can still suffer a relay/MITM attack.
+      </div>
+            `
+          },
+          {
+            id: "ch8-14",
+            tocLabel: "8.14",
+            heading: "8.14 Digital Certificates and Chain of Trust",
+            html: `
+              <p>A <strong>digital certificate</strong> binds a public key to an identity and is signed by a trusted <strong>Certification Authority (CA)</strong>. Clients verify a server certificate by checking the CA's signature against the CA's trusted root certificate pre-installed in the browser/OS.</p>
+              <ul>
+                <li><strong>Root CA:</strong> Self-signed trust anchor.</li>
+                <li><strong>Intermediate CA:</strong> Signed by root CA; issues end-entity certificates.</li>
+                <li><strong>End-entity certificate:</strong> Issued to a server, user, or device (e.g., a TLS server certificate).</li>
+                <li><strong>Certificate Revocation:</strong> CRLs (Certificate Revocation Lists) and OCSP (Online Certificate Status Protocol) let clients check whether a certificate was revoked before expiry.</li>
+              </ul>
+<div class="callout callout-example">
+        <div class="callout-title">Verification Checks</div>
+        Clients check: (1) signature chain to a trusted root, (2) expiration dates, (3) hostname/SAN match, and (4) revocation status.
+      </div>
+            `
+          },
+          {
+            id: "ch8-15",
+            tocLabel: "8.15",
+            heading: "8.15 Practice Problems &amp; Solutions",
+            html: `
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>#</th><th>Problem</th><th>Solution</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>1</strong></td>
+                      <td>What is the difference between TLS and IPsec?</td>
+                      <td>TLS operates above TCP (transport-layer security for application connections, e.g., HTTPS). IPsec operates at the network layer (ESP tunnel mode for site-to-site VPNs, protecting entire IP packets).</td>
+                    </tr>
+                    <tr>
+                      <td><strong>2</strong></td>
+                      <td>Why is a nonce needed in authentication?</td>
+                      <td>To ensure freshness and prevent replay attacks; without a nonce, an attacker could replay a captured valid authentication message.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>3</strong></td>
+                      <td>What do firewalls and IDS have in common, and how do they differ?</td>
+                      <td>Both inspect traffic to protect networks. Firewalls enforce allow/block rules (preventive); IDS monitors and alerts on suspicious activity (detective). IPS adds active blocking.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: "ch8-16",
+            tocLabel: "8.16",
+            heading: "8.16 Chapter 8 Quick-Reference Summary",
+            html: `
+              <div class="callout callout-example">
+                <div class="callout-title">Chapter 8 Cheat Sheet</div>
+                <ul>
+                  <li><strong>CIA triad:</strong> Confidentiality (encryption), Integrity (hashes/MAC/signatures), Authentication (verify identity).</li>
+                  <li><strong>Cryptography:</strong> Symmetric (AES, fast, shared key); Public-key (RSA, solves key distribution, slow).</li>
+                  <li><strong>Hashing/Signatures:</strong> SHA-256 digests; signing a hash with a private key gives integrity + non-repudiation; CAs bind keys to identities.</li>
+                  <li><strong>TLS:</strong> Handshake negotiates cipher suites, exchanges certificates, derives symmetric session keys.</li>
+                  <li><strong>IPsec:</strong> Network-layer ESP tunnel mode for VPNs; AH for integrity without encryption.</li>
+                  <li><strong>Firewalls/IDS:</strong> Packet filter (stateless), stateful firewall, application gateway, IDS/IPS (DPI).</li>
+                </ul>
+              </div>
             `
           }
-        ]
+                ]
       }
     };
 
