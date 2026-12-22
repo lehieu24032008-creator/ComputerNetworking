@@ -433,7 +433,7 @@
       </div>
     </div>
     <div class="hidden sm:flex items-center text-xs font-medium text-white/85 shrink-0 ml-4">
-      Eighth Edition · Clean Study Guide (v6.5)
+      Eighth Edition · Clean Study Guide (v6.6)
     </div>
   </header>
 
@@ -612,7 +612,7 @@
               </div>
               <div class="callout callout-concept">
                 <div class="callout-title">Concept: Store-and-Forward Transmission</div>
-                Most packet switches must receive an entire packet of length <code>L</code> bits before transmitting the first bit onto an outbound link of rate <code>R</code> bps. For a single packet across <code>N</code> identical links, transmission delay is <code>d<sub>end-to-end</sub> = N · (L/R)</code> (for <code>P</code> pipelined packets, total transmission time is <code>(N + P - 1) · (L/R)</code>).
+                Most packet switches must receive an entire packet of length <code>L</code> bits before transmitting the first bit onto an outbound link of rate <code>R</code> bps. For a single packet across <code>N</code> identical links, transmission delay is <code>d<sub>end-to-end</sub> = N · (L/R)</code>. Under an idealized pipelined model (equal link rates, zero propagation delay, no queuing contention), total transmission time for <code>P</code> packets is <code>(N + P - 1) · (L/R)</code>.
               </div>
               <p>To connect millions of access ISPs globally, the Internet evolved into a <strong>network of networks</strong> comprising Tier-1 ISPs, regional ISPs, Points of Presence (PoPs), multi-homing, peering, Internet Exchange Points (IXPs), and private content-provider networks.</p>
               <ul>
@@ -643,7 +643,7 @@
                 Because router queues have finite memory, arriving packets are <strong>dropped</strong> when a queue is full. End-to-end <strong>throughput</strong> is constrained by the slowest link along the path (the <em>bottleneck link</em>): <code>min{R<sub>s</sub>, R<sub>c</sub>}</code> (or <code>R/N</code> when <code>N</code> flows share a core link of rate <code>R</code>).
               </div>
               <div class="formula-box">
-                End-to-End Delay ≈ N × (d<sub>proc</sub> + d<sub>queue</sub> + d<sub>trans</sub> + d<sub>prop</sub>)
+                End-to-End Delay ≈ Σ<sub>i=1..N</sub> (d<sub>proc,i</sub> + d<sub>queue,i</sub> + d<sub>trans,i</sub> + d<sub>prop,i</sub>)  [≈ N · d<sub>nodal</sub> if identical]
               </div>
               <p>Note that queuing delay is variable and difficult to predict; it depends on the arrival rate of packets, the link rate, and the size of the router buffer.</p>
             `
@@ -831,8 +831,8 @@
                     <tr><td>Web</td><td>Client-server</td><td>TCP</td><td>80 / 443</td></tr>
                     <tr><td>Email</td><td>Client-server</td><td>TCP</td><td>25 / 110 / 143</td></tr>
                     <tr><td>DNS</td><td>Client-server</td><td>UDP (mostly)</td><td>53</td></tr>
-                    <tr><td>BitTorrent</td><td>P2P</td><td>TCP</td><td>6881–6889</td></tr>
-                    <tr><td>Skype</td><td>P2P / hybrid</td><td>UDP / TCP</td><td>Dynamic</td></tr>
+                    <tr><td>BitTorrent</td><td>P2P</td><td>TCP / uTP (UDP)</td><td>6881–6889</td></tr>
+                    <tr><td>Skype / VoIP</td><td>P2P / hybrid</td><td>UDP / TCP</td><td>Dynamic</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -851,7 +851,7 @@
                   </thead>
                   <tbody>
                     <tr><td><strong>Non-Persistent HTTP</strong></td><td>At most one object sent per TCP connection; closed after response.</td><td><code>2 RTT + transmit time</code></td></tr>
-                    <tr><td><strong>Persistent HTTP (1.1)</strong></td><td>Multiple objects sent over a single kept-alive TCP connection.</td><td><code>1 RTT</code> per additional object</td></tr>
+                    <tr><td><strong>Persistent HTTP (1.1)</strong></td><td>Multiple objects sent over a single kept-alive TCP connection (no new handshake).</td><td><code>1 RTT</code> per sequential req/resp (pipelining/HTTP/2 reduces waits)</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -1154,7 +1154,7 @@
             <tr><th>Variant</th><th>Growth Rule</th><th>Loss Reaction</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>TCP Tahoe</strong></td><td>Slow Start &rarr; AIMD</td><td><code>ssthresh = cwnd/2</code>, <code>cwnd = 1</code> on dup ACK &amp; timeout</td></tr>
+            <tr><td><strong>TCP Tahoe</strong></td><td>Slow Start &rarr; AIMD</td><td><code>ssthresh = cwnd/2</code>, <code>cwnd = 1</code> on timeout &amp; 3 dup ACKs (classic)</td></tr>
             <tr><td><strong>TCP Reno</strong></td><td>Slow Start &rarr; AIMD</td><td>Fast Recovery on 3 dup ACKs; <code>cwnd = 1</code> on timeout</td></tr>
             <tr><td><strong>TCP CUBIC</strong></td><td>Cubic function of <code>t &minus; K</code></td><td>Multiplicative decrease; fast recovery on high BDP</td></tr>
           </tbody>
@@ -1194,7 +1194,7 @@
                 <li><strong>Header Length / Data Offset (4 bits):</strong> Where data begins, in 32-bit words.</li>
                 <li><strong>Flags:</strong> URG, ACK, PSH, RST, SYN, FIN.</li>
                 <li><strong>Receive Window (rwnd, 16 bits):</strong> Flow-control window the receiver advertises.</li>
-                <li><strong>Checksum (16 bits):</strong> Covers header + data + pseudo-header.</li>
+                <li><strong>Checksum (16 bits):</strong> Covers header + data + IPv4/IPv6 pseudo-header.</li>
                 <li><strong>Urgent Pointer (16 bits):</strong> Used with URG flag for urgent data.</li>
               </ul>
               <div class="formula-box">
@@ -1442,7 +1442,7 @@
                 <li><strong>Total Length (16 bits):</strong> Header + data, in bytes.</li>
                 <li><strong>Identification, Flags, Fragment Offset:</strong> Used for fragmentation/reassembly.</li>
                 <li><strong>TTL (8 bits):</strong> Time to Live; decremented at each hop, packet dropped at 0.</li>
-                <li><strong>Protocol (8 bits):</strong> Upper-layer protocol (ICMP=1, TCP=6, UDP=17).</li>
+                <li><strong>Protocol (8 bits):</strong> Upper-layer protocol (ICMPv4=1, TCP=6, UDP=17; IPv6 uses Next Header / ICMPv6=58).</li>
                 <li><strong>Header Checksum (16 bits):</strong> Recomputed at each router (TTL changes).</li>
                 <li><strong>Source / Destination IP (32 bits each).</strong></li>
               </ul>
@@ -1733,7 +1733,7 @@
                   <tbody>
                     <tr><td><strong>Topology knowledge</strong></td><td>Complete graph at each router</td><td>Only distance to neighbors</td></tr>
                     <tr><td><strong>Update trigger</strong></td><td>Triggered on topology change</td><td>Periodic (e.g., every 30s)</td></tr>
-                    <tr><td><strong>Convergence speed</strong></td><td>Fast</td><td>Slow (count-to-infinity)</td></tr>
+                    <tr><td><strong>Convergence speed</strong></td><td>Fast</td><td>Slow (count-to-infinity; mitigated by hold-down &amp; triggered updates)</td></tr>
                     <tr><td><strong>Message size</strong></td><td>Can be large (full LSAs)</td><td>Small (distance vector)</td></tr>
                     <tr><td><strong>Robustness</strong></td><td>More robust</td><td>Prone to routing loops</td></tr>
                   </tbody>
@@ -2041,7 +2041,7 @@
               </div>
 <div class="callout callout-example">
         <div class="callout-title">Minimum Frame Size</div>
-        64 bytes minimum (header + payload + FCS) ensures senders can detect collisions before the frame finishes transmitting on half-duplex links.
+        64 bytes minimum (header + payload + FCS) ensured senders could detect collisions before frame transmission ended on legacy half-duplex Ethernet (not required on modern full-duplex links).
       </div>
             `
           },
@@ -2446,7 +2446,7 @@
             html: `
               <ul>
                 <li><strong>Cryptographic Hash Functions (SHA-256):</strong> Map arbitrary messages to fixed-length digests; computationally infeasible to invert or find collisions.</li>
-                <li><strong>MAC (Message Authentication Code):</strong> Combines a message with a shared secret key before hashing (<code>H(m + s)</code>).</li>
+                <li><strong>MAC (Message Authentication Code):</strong> Combines a message with a shared secret key via a keyed construction (e.g., <strong>HMAC</strong> per RFC 2104, avoiding naive length-extension flaws).</li>
                 <li><strong>Digital Signatures &amp; CAs:</strong> Signing a hash with a private key provides integrity and non-repudiation. <strong>Certification Authorities (CAs)</strong> issue signed digital certificates binding public keys to identities.</li>
               </ul>
 <div class="doc-table-wrap">
@@ -2627,7 +2627,7 @@
               <p>To prove identity without sending a password in the clear, the verifier sends a fresh <strong>nonce</strong> (challenge) and the prover signs or encrypts it with its secret/private key. A simple challenge-response exchange:</p>
               <ol>
                 <li>Verifier &rarr; Prover: random nonce R.</li>
-                <li>Prover &rarr; Verifier: E<sub>K</sub>(R) (or H(K + R) with symmetric key).</li>
+                <li>Prover &rarr; Verifier: MAC/signature or AEAD over <code>R</code> (and session/identity context to prevent relay/reflection).</li>
                 <li>Verifier decrypts/verifies and checks R matches the challenge it sent.</li>
               </ol>
               <p>Nonces prevent <strong>replay attacks</strong> where an attacker re-records and re-sends a previously captured valid message.</p>
