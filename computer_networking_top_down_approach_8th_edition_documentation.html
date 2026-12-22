@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computer Networking: A Top-Down Approach</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --header-bg: #4e6c94;
+      --header-text: #ffffff;
+      --primary-accent: #4e6c94;
+      --active-nav-text: #4338ca;
+      --active-nav-bg: #eef2ff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-light: #e5e8ec;
+      --bg-page: #ffffff;
+      --concept-bg: #fffbeb;
+      --concept-border: #d97706;
+      --example-bg: #f8fafc;
+      --example-border: #6366f1;
+      --code-bg: #f1f5f9;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* Top Fixed Header Bar */
+    .top-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      background-color: var(--header-bg);
+      color: var(--header-text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      z-index: 50;
+    }
+
+    /* 3-Column Documentation Layout */
+    .doc-layout {
+      display: flex;
+      margin-top: 56px;
+      min-height: calc(100vh - 56px);
+    }
+
+    /* Left Sidebar (260px fixed) */
+    .sidebar-left {
+      position: fixed;
+      top: 56px; left: 0; bottom: 0;
+      width: 260px;
+      background-color: #ffffff;
+      border-right: 1px solid var(--border-light);
+      overflow-y: auto;
+      padding: 16px 12px 40px;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      margin-left: 260px;
+      margin-right: 240px;
+      padding: 36px 48px 96px;
+      min-width: 0;
+    }
+
+    .content-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Right Sidebar (240px fixed) */
+    .sidebar-right {
+      position: fixed;
+      top: 56px; right: 0; bottom: 0;
+      width: 240px;
+      background-color: #ffffff;
+      border-left: 1px solid var(--border-light);
+      overflow-y: auto;
+      padding: 24px 16px 40px;
+      z-index: 30;
+    }
+
+    /* Custom Scrollbars */
+    .sidebar-left::-webkit-scrollbar,
+    .sidebar-right::-webkit-scrollbar { width: 5px; }
+    .sidebar-left::-webkit-scrollbar-thumb,
+    .sidebar-right::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    /* Search Input */
+    .search-box {
+      width: 100%;
+      padding: 7px 10px 7px 32px;
+      font-size: 13px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      background: #f8fafc;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .search-box:focus {
+      border-color: var(--primary-accent);
+      background: #ffffff;
+    }
+
+    /* Navigation Links */
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 14px 10px 6px;
+    }
+
+    .nav-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      margin-bottom: 2px;
+      border-radius: 6px;
+      font-size: 13.2px;
+      line-height: 1.4;
+      color: #64748b;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-link:hover {
+      background-color: #f1f5f9;
+      color: var(--text-main);
+    }
+    .nav-link.active {
+      background-color: var(--active-nav-bg);
+      color: var(--active-nav-text);
+      font-weight: 600;
+    }
+    .nav-link-top {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #475569;
+    }
+
+    /* TOC Links */
+    .toc-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 10px;
+      padding-left: 10px;
+    }
+    .toc-link {
+      display: block;
+      font-size: 12.6px;
+      line-height: 1.45;
+      color: #64748b;
+      padding: 5px 10px;
+      border-left: 2.5px solid transparent;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      border-radius: 0 4px 4px 0;
+    }
+    .toc-link:hover {
+      color: var(--primary-accent);
+      background-color: #f8fafc;
+    }
+    .toc-link.active {
+      color: var(--active-nav-text);
+      font-weight: 600;
+      border-left-color: var(--active-nav-text);
+      background-color: #f5f3ff;
+    }
+
+    /* Typography */
+    .chapter-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary-accent);
+      background: #edf2f7;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .content-inner h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #0f172a;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .chapter-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .content-inner h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 36px 0 12px;
+      padding: 6px 0 6px;
+      scroll-margin-top: 76px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .content-inner h3 {
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: #334155;
+      margin: 20px 0 8px;
+    }
+
+    .content-inner p {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: #334155;
+    }
+
+    .content-inner ul,
+    .content-inner ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      font-size: 14.8px;
+      color: #334155;
+    }
+    .content-inner li { margin-bottom: 6px; }
+
+    .content-inner code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.87em;
+      background-color: var(--code-bg);
+      color: #2c4a70;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 18px 0;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    .callout-concept {
+      background-color: var(--concept-bg);
+      border-left: 4px solid var(--concept-border);
+      color: #451a03;
+    }
+    .callout-concept .callout-title {
+      font-weight: 700;
+      color: #b45309;
+      margin-bottom: 4px;
+    }
+    .callout-example {
+      background-color: var(--example-bg);
+      border-left: 4px solid var(--example-border);
+      color: #1e293b;
+    }
+    .callout-example .callout-title {
+      font-weight: 700;
+      color: #4338ca;
+      margin-bottom: 4px;
+    }
+
+    /* Formula Block */
+    .formula-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--example-border);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      color: #0f172a;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    /* Tables */
+    .doc-table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 22px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+    }
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    .doc-table th {
+      background-color: #f8fafc;
+      color: #1e293b;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .doc-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+    .doc-table tr:last-child td { border-bottom: none; }
+
+    /* Footer Navigation */
+    .chapter-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-light);
+    }
+    .footer-nav-btn {
+      flex: 1;
+      max-width: 320px;
+      padding: 12px 16px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .footer-nav-btn:hover {
+      border-color: var(--primary-accent);
+      background-color: #f8fafc;
+    }
+
+    /* Mobile Backdrop */
+    .mobile-backdrop {
+      display: none;
+      position: fixed;
+      inset: 56px 0 0 0;
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 35;
+    }
+    .mobile-backdrop.open { display: block; }
+
+    @media (max-width: 1180px) {
+      .sidebar-right { display: none; }
+      .main-content { margin-right: 0; padding: 32px 36px 80px; }
+    }
+    @media (max-width: 860px) {
+      .sidebar-left {
+        transform: translateX(-100%);
+        box-shadow: 4px 0 18px rgba(0, 0, 0, 0.12);
+      }
+      .sidebar-left.open { transform: translateX(0); }
+      .main-content { margin-left: 0; padding: 24px 20px 72px; }
+      .menu-toggle-btn { display: inline-flex !important; }
+    }
+
+    .menu-toggle-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 6px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      cursor: pointer;
+      margin-right: 12px;
+    }
+    .menu-toggle-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Fixed Header Bar -->
+  <header class="top-header">
+    <div class="flex items-center min-w-0">
+      <button id="menuToggleBtn" class="menu-toggle-btn" aria-label="Toggle navigation menu" onclick="toggleSidebar()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 opacity-95">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span class="font-semibold text-[15.5px] sm:text-[17px] tracking-tight truncate">
+          Computer Networking: A Top-Down Approach
+        </span>
+      </div>
+    </div>
+    <div class="hidden sm:flex items-center text-xs font-medium text-white/85 shrink-0 ml-4">
+      Eighth Edition · Study Guide
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobileBackdrop" class="mobile-backdrop" onclick="closeSidebar()"></div>
+
+  <!-- 3-Column Documentation Layout -->
+  <div class="doc-layout">
+
+    <!-- Left Sidebar (260px fixed) -->
+    <aside id="sidebarLeft" class="sidebar-left" aria-label="Chapter navigation">
+      <!-- Search Filter -->
+      <div class="relative mb-3 px-1">
+        <svg class="absolute left-3.5 top-2.5 text-slate-400" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="searchInput" type="text" class="search-box" placeholder="Filter chapters or topics..." oninput="filterNav(this.value)" />
+      </div>
+
+      <button class="nav-link nav-link-top" data-page="about" onclick="selectPage('about')">
+        ABOUT THE BOOK
+      </button>
+
+      <div class="nav-section-label">Chapters</div>
+      <div id="chapterNavList"></div>
+      <div id="noSearchResults" class="hidden text-xs text-slate-400 px-3 py-2">No matching chapters found.</div>
+    </aside>
+
+    <!-- Center Main Content Area -->
+    <main class="main-content">
+      <article id="mainArticle" class="content-inner fade-in"></article>
+    </main>
+
+    <!-- Right Sidebar: Table of Contents (240px fixed) -->
+    <aside id="sidebarRight" class="sidebar-right" aria-label="Table of contents">
+      <div class="toc-title">Table of contents</div>
+      <nav id="tocList" class="flex flex-col gap-0.5"></nav>
+    </aside>
+
+  </div>
+
+  <script>
+    // Concise, original English study guide dataset modeled after the 8-chapter Top-Down structure
+    const PAGES = {
+      about: {
+        navLabel: "ABOUT THE BOOK",
+        badge: "About the Book",
+        title: "Computer Networking: A Top-Down Approach (8th Edition)",
+        subtitle: "Authors: James F. Kurose (University of Massachusetts, Amherst) and Keith W. Ross (Polytechnic Institute of NYU) · An English study guide summarizing key principles, architecture, and protocols.",
+        sections: [
+          {
+            id: "about-approach",
+            tocLabel: "The Top-Down Approach",
+            heading: "The Top-Down Approach",
+            html: `
+              <p>This study guide follows the top-down methodology introduced by Kurose and Ross: starting at the <strong>Application Layer</strong>—where everyday network software operates—and progressively descending through the Transport, Network, Link, and Physical layers.</p>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: Why Top-Down?</div>
+                Examining user-facing applications first (Web, email, DNS, video streaming) gives immediate context and explains why lower-layer protocols are engineered the way they are.
+              </div>
+            `
+          },
+          {
+            id: "about-updates",
+            tocLabel: "What's New in the 8th Edition",
+            heading: "Key Focus Areas in the Eighth Edition",
+            html: `
+              <p>The eighth edition refreshes material across all eight chapters to reflect modern Internet deployments:</p>
+              <ul>
+                <li><strong>Chapter 1:</strong> Updated overview of access networks (including 5G fixed wireless), data centers, and Internet structure.</li>
+                <li><strong>Chapter 2:</strong> Expanded coverage of modern Web protocols including HTTP/2 and HTTP/3 (QUIC), plus adaptive video streaming and CDNs.</li>
+                <li><strong>Chapter 3:</strong> Deeper discussion of transport evolution and QUIC alongside classic UDP, reliable data transfer, and TCP congestion control.</li>
+                <li><strong>Chapters 4 &amp; 5:</strong> Clear separation of the Network Layer into the <em>Data Plane</em> (forwarding, IPv4/IPv6, SDN) and <em>Control Plane</em> (OSPF, BGP, SDN controllers, NETCONF/YANG).</li>
+                <li><strong>Chapters 6 &amp; 7:</strong> Modern Ethernet, data center networking, WiFi (802.11), and 4G/5G cellular mobility.</li>
+                <li><strong>Chapter 8:</strong> Contemporary cryptographic practices, TLS 1.3, authentication, IPsec, firewalls, and intrusion detection.</li>
+              </ul>
+            `
+          },
+          {
+            id: "about-chapters",
+            tocLabel: "Chapter Overview",
+            heading: "Course Roadmap (8 Chapters)",
+            html: `
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>Chapter</th><th>Title</th><th>Core Focus</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Chapter 1</strong></td><td>Computer Networks and the Internet</td><td>Edge, core, delay, loss, throughput, layering, security, history</td></tr>
+                    <tr><td><strong>Chapter 2</strong></td><td>Application Layer</td><td>HTTP, email, DNS, P2P, video/CDNs, socket programming</td></tr>
+                    <tr><td><strong>Chapter 3</strong></td><td>Transport Layer</td><td>Multiplexing, UDP, rdt principles, TCP, congestion control</td></tr>
+                    <tr><td><strong>Chapter 4</strong></td><td>The Network Layer: Data Plane</td><td>Routers, IPv4/IPv6, NAT, generalized forwarding, SDN</td></tr>
+                    <tr><td><strong>Chapter 5</strong></td><td>The Network Layer: Control Plane</td><td>Link-state/distance-vector, OSPF, BGP, SDN control, ICMP</td></tr>
+                    <tr><td><strong>Chapter 6</strong></td><td>The Link Layer and LANs</td><td>Error detection, MAC protocols, Ethernet, ARP, VLANs</td></tr>
+                    <tr><td><strong>Chapter 7</strong></td><td>Wireless and Mobile Networks</td><td>802.11 WiFi, 4G/5G cellular, mobility management</td></tr>
+                    <tr><td><strong>Chapter 8</strong></td><td>Security in Computer Networks</td><td>Cryptography, signatures, TLS, IPsec, firewalls, IDS</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ]
+      },
+
+      ch1: {
+        navLabel: "chapter 1 computer networks and the internet",
+        badge: "Chapter 1",
+        title: "Chapter 1: Computer Networks and the Internet",
+        subtitle: "An architectural overview of the Internet, network edge and core, packet-switching performance metrics, protocol layering, security threats, and history.",
+        sections: [
+          {
+            id: "ch1-1",
+            tocLabel: "1.1 What Is the Internet?",
+            heading: "1.1 What Is the Internet?",
+            html: `
+              <p>The Internet can be described from two complementary perspectives: a <strong>hardware-and-software view</strong> (billions of connected computing devices linked by communication paths and packet switches) and a <strong>services view</strong> (an infrastructure providing communication services to distributed applications through a socket interface).</p>
+              <ul>
+                <li><strong>Hosts / End Systems:</strong> Clients, servers, laptops, smartphones, and IoT devices connected at the edge.</li>
+                <li><strong>Communication Links &amp; Packet Switches:</strong> Fiber, copper, radio, and satellite links connecting <code>routers</code> (core) and <code>link-layer switches</code> (access).</li>
+                <li><strong>Standards:</strong> Internet standards are documented in <em>Requests for Comments (RFCs)</em> developed by the IETF; link-layer standards like Ethernet and WiFi are maintained by IEEE 802.</li>
+              </ul>
+              <div class="callout callout-concept">
+                <div class="callout-title">Definition: Protocol</div>
+                A protocol specifies the format and sequence of messages exchanged between communicating entities, as well as the actions taken when a message is sent, received, or when another event occurs.
+              </div>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>Perspective</th><th>What It Emphasizes</th><th>Key Examples</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Hardware-and-Software</strong></td><td>Physical devices, links, switches, protocols</td><td>Hosts, routers, switches, links, fiber</td></tr>
+                    <tr><td><strong>Services</strong></td><td>Applications and the API they use</td><td>Web, email, video streaming, sockets</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: "ch1-2",
+            tocLabel: "1.2 The Network Edge",
+            heading: "1.2 The Network Edge",
+            html: `
+              <p>The network edge consists of end systems (often categorized as <em>clients</em> and <em>servers</em> in data centers), the <strong>access networks</strong> that connect them to the first edge router, and the underlying physical media.</p>
+              <ul>
+                <li><strong>Home Access:</strong> DSL (telephone lines), Cable/HFC (shared coax/fiber), FTTH/PON (fiber to the home), and 5G fixed wireless.</li>
+                <li><strong>Enterprise &amp; Campus:</strong> Switched Ethernet LANs and IEEE 802.11 WiFi.</li>
+                <li><strong>Wide-Area Wireless:</strong> 4G LTE and 5G cellular networks.</li>
+                <li><strong>Physical Media:</strong> Guided media (twisted-pair copper, coaxial cable, fiber optics) and unguided media (terrestrial and satellite radio channels).</li>
+              </ul>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: Client-Server vs. P2P at the Edge</div>
+                In the client-server model, clients request services from always-on servers with fixed IP addresses. In peer-to-peer (P2P), end systems communicate directly with each other, often with intermittent connectivity and changing IP addresses.
+              </div>
+            `
+          },
+          {
+            id: "ch1-3",
+            tocLabel: "1.3 The Network Core",
+            heading: "1.3 The Network Core",
+            html: `
+              <p>The network core is the mesh of packet switches and links interconnecting the Internet's end systems. Two fundamental data-transfer paradigms are <strong>packet switching</strong> and <strong>circuit switching</strong>.</p>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>Aspect</th><th>Packet Switching</th><th>Circuit Switching</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Resource Allocation</strong></td><td>On-demand sharing (statistical multiplexing)</td><td>Dedicated path reserved via FDM or TDM</td></tr>
+                    <tr><td><strong>Delay / Loss</strong></td><td>Variable queuing delay; possible packet loss</td><td>Predictable bandwidth; no queuing after setup</td></tr>
+                    <tr><td><strong>Typical Use</strong></td><td>Modern Internet</td><td>Traditional telephone networks</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: Store-and-Forward Transmission</div>
+                Most packet switches must receive an entire packet of length <code>L</code> bits before transmitting the first bit onto an outbound link of rate <code>R</code> bps. Across <code>N</code> identical links, transmission delay accumulates as <code>d<sub>end-to-end</sub> = N · (L/R)</code>.
+              </div>
+              <p>To connect millions of access ISPs globally, the Internet evolved into a <strong>network of networks</strong> comprising Tier-1 ISPs, regional ISPs, Points of Presence (PoPs), multi-homing, peering, Internet Exchange Points (IXPs), and private content-provider networks.</p>
+              <ul>
+                <li><strong>Tier-1 ISPs:</strong> Large backbone ISPs that peer with each other without paying for transit.</li>
+                <li><strong>Regional ISPs:</strong> Smaller ISPs that purchase transit from Tier-1 providers.</li>
+                <li><strong>IXP (Internet Exchange Point):</strong> A physical location where multiple ISPs peer to exchange traffic directly.</li>
+                <li><strong>PoP (Point of Presence):</strong> A location where an ISP has equipment to connect customers.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch1-4",
+            tocLabel: "1.4 Delay, Loss, and Throughput",
+            heading: "1.4 Delay, Loss, and Throughput in Packet-Switched Networks",
+            html: `
+              <p>At each router along a path, a packet experiences four types of nodal delay:</p>
+              <div class="formula-box">
+                d<sub>nodal</sub> = d<sub>proc</sub> + d<sub>queue</sub> + d<sub>trans</sub> + d<sub>prop</sub>
+              </div>
+              <ul>
+                <li><strong>Processing Delay (d<sub>proc</sub>):</strong> Checking headers, bit errors, and forwarding tables.</li>
+                <li><strong>Queuing Delay (d<sub>queue</sub>):</strong> Waiting in the output buffer; grows sharply as traffic intensity <code>La/R</code> approaches 1.</li>
+                <li><strong>Transmission Delay (d<sub>trans</sub>):</strong> Pushing all packet bits onto the link: <code>L / R</code>.</li>
+                <li><strong>Propagation Delay (d<sub>prop</sub>):</strong> Physical travel time of a bit across distance <code>d</code> at speed <code>s</code>: <code>d / s</code>.</li>
+              </ul>
+              <div class="callout callout-example">
+                <div class="callout-title">Example: Packet Loss &amp; Bottleneck Throughput</div>
+                Because router queues have finite memory, arriving packets are <strong>dropped</strong> when a queue is full. End-to-end <strong>throughput</strong> is constrained by the slowest link along the path (the <em>bottleneck link</em>): <code>min{R<sub>s</sub>, R<sub>c</sub>}</code> (or <code>R/N</code> when <code>N</code> flows share a core link of rate <code>R</code>).
+              </div>
+              <div class="formula-box">
+                End-to-End Delay ≈ N × (d<sub>proc</sub> + d<sub>queue</sub> + d<sub>trans</sub> + d<sub>prop</sub>)
+              </div>
+              <p>Note that queuing delay is variable and difficult to predict; it depends on the arrival rate of packets, the link rate, and the size of the router buffer.</p>
+            `
+          },
+          {
+            id: "ch1-5",
+            tocLabel: "1.5 Protocol Layers & Encapsulation",
+            heading: "1.5 Protocol Layers and Their Service Models",
+            html: `
+              <p>Network designers organize complex protocols into modular layers. The <strong>5-layer Internet protocol stack</strong> encapsulates data with headers as it moves down the sender stack and decapsulates it at the receiver.</p>
+              <!-- Clean Inline SVG Diagram: 5-Layer Stack & Encapsulation -->
+              <div class="my-5 p-4 bg-slate-50 border border-slate-200 rounded-lg overflow-x-auto">
+                <svg viewBox="0 0 640 240" width="100%" style="max-width:640px;display:block;margin:0 auto;" aria-label="5-layer Internet protocol stack diagram">
+                  <rect x="20" y="14" width="210" height="36" rx="6" fill="#4e6c94"/>
+                  <text x="125" y="37" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="600">Application (HTTP, DNS, SMTP)</text>
+
+                  <rect x="20" y="58" width="210" height="36" rx="6" fill="#5c7aa3"/>
+                  <text x="125" y="81" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="600">Transport (TCP, UDP)</text>
+
+                  <rect x="20" y="102" width="210" height="36" rx="6" fill="#6b89b2"/>
+                  <text x="125" y="125" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="600">Network (IP, Routing)</text>
+
+                  <rect x="20" y="146" width="210" height="36" rx="6" fill="#7c98c0"/>
+                  <text x="125" y="169" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="600">Link (Ethernet, WiFi)</text>
+
+                  <rect x="20" y="190" width="210" height="36" rx="6" fill="#94a3b8"/>
+                  <text x="125" y="213" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="600">Physical (Bits on media)</text>
+
+                  <!-- PDU Labels -->
+                  <text x="260" y="37" fill="#334155" font-size="12.5" font-weight="600">Message</text>
+                  <rect x="330" y="21" width="120" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+                  <text x="390" y="36" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="600">M</text>
+
+                  <text x="260" y="81" fill="#334155" font-size="12.5" font-weight="600">Segment</text>
+                  <rect x="330" y="65" width="40" height="22" rx="4" fill="#fef3c7" stroke="#d97706"/>
+                  <text x="350" y="80" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700">Hₜ</text>
+                  <rect x="372" y="65" width="120" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+                  <text x="432" y="80" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="600">M</text>
+
+                  <text x="260" y="125" fill="#334155" font-size="12.5" font-weight="600">Datagram</text>
+                  <rect x="330" y="109" width="40" height="22" rx="4" fill="#e0e7ff" stroke="#6366f1"/>
+                  <text x="350" y="124" text-anchor="middle" fill="#3730a3" font-size="11" font-weight="700">Hₙ</text>
+                  <rect x="372" y="109" width="40" height="22" rx="4" fill="#fef3c7" stroke="#d97706"/>
+                  <text x="392" y="124" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700">Hₜ</text>
+                  <rect x="414" y="109" width="120" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+                  <text x="474" y="124" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="600">M</text>
+
+                  <text x="260" y="169" fill="#334155" font-size="12.5" font-weight="600">Frame</text>
+                  <rect x="330" y="153" width="40" height="22" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+                  <text x="350" y="168" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">Hₗ</text>
+                  <rect x="372" y="153" width="40" height="22" rx="4" fill="#e0e7ff" stroke="#6366f1"/>
+                  <text x="392" y="168" text-anchor="middle" fill="#3730a3" font-size="11" font-weight="700">Hₙ</text>
+                  <rect x="414" y="153" width="40" height="22" rx="4" fill="#fef3c7" stroke="#d97706"/>
+                  <text x="434" y="168" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700">Hₜ</text>
+                  <rect x="456" y="153" width="120" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+                  <text x="516" y="168" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="600">M</text>
+
+                  <text x="260" y="213" fill="#64748b" font-size="12">1011001011010110100101101…</text>
+                </svg>
+              </div>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>Layer</th><th>Key Protocols</th><th>Service Provided</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Application</strong></td><td>HTTP, SMTP, DNS, FTP</td><td>Network applications</td></tr>
+                    <tr><td><strong>Transport</strong></td><td>TCP, UDP</td><td>Process-to-process delivery</td></tr>
+                    <tr><td><strong>Network</strong></td><td>IP, routing protocols</td><td>Host-to-host delivery</td></tr>
+                    <tr><td><strong>Link</strong></td><td>Ethernet, WiFi, ARP</td><td>Delivery across a single link</td></tr>
+                    <tr><td><strong>Physical</strong></td><td>Bits on media</td><td>Transmission of raw bits</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: Encapsulation</div>
+                Each layer adds its own header (and sometimes trailer) to the data received from the layer above. At the receiver, each layer removes its header as the data moves up the stack (decapsulation).
+              </div>
+            `
+          },
+          {
+            id: "ch1-6",
+            tocLabel: "1.6 Networks Under Attack",
+            heading: "1.6 Networks Under Attack",
+            html: `
+              <p>Because the Internet was initially built for mutual trust, modern networks defend against several major threat categories:</p>
+              <ul>
+                <li><strong>Malware &amp; Botnets:</strong> Self-replicating code (viruses, worms) and networks of compromised hosts used to launch coordinated attacks.</li>
+                <li><strong>DoS / DDoS Attacks:</strong> Overwhelming targets via vulnerability exploits, bandwidth flooding, or connection flooding.</li>
+                <li><strong>Packet Sniffing:</strong> Passively recording packets passing over a shared medium.</li>
+                <li><strong>IP Spoofing:</strong> Injecting packets with a forged source IP address to impersonate another host.</li>
+              </ul>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: Defense in Depth</div>
+                No single mechanism can stop all attacks. Networks combine firewalls, intrusion detection systems (IDS), encryption, authentication, and regular patching to reduce risk at multiple layers.
+              </div>
+            `
+          },
+          {
+            id: "ch1-7",
+            tocLabel: "1.7 History of Computer Networking",
+            heading: "1.7 History of Computer Networking",
+            html: `
+              <p>The Internet grew from packet-switching research and <code>ARPANET</code> (late 1960s), through the design of <code>TCP/IP</code> (1970s–1980s), commercialization and the <code>World Wide Web</code> (1990s), into today's mobile, cloud, SDN, and video-dominated ecosystem.</p>
+              <ul>
+                <li><strong>1960s:</strong> ARPANET, the first packet-switched network, funded by the U.S. Department of Defense.</li>
+                <li><strong>1970s:</strong> TCP/IP protocol suite designed by Vint Cerf and Bob Kahn.</li>
+                <li><strong>1980s:</strong> TCP/IP becomes the standard for ARPANET; DNS introduced; NSFNET connects universities.</li>
+                <li><strong>1990s:</strong> Commercialization of the Internet; the World Wide Web and HTTP popularize the Internet for the public.</li>
+                <li><strong>2000s–Present:</strong> Broadband, wireless, mobile, cloud computing, content delivery networks, and software-defined networking dominate.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch1-8",
+            tocLabel: "1.8 Summary & Review",
+            heading: "1.8 Summary &amp; Review",
+            html: `
+              <div class="callout callout-example">
+                <div class="callout-title">Key Takeaways</div>
+                Understand the two views of the Internet (hardware/software and services), the difference between packet and circuit switching, the four types of nodal delay, the five-layer Internet stack and encapsulation, and common network security threats.
+              </div>
+              <div class="callout callout-example">
+                <div class="callout-title">Study Tip: Homework &amp; Labs</div>
+                When solving Chapter 1 problems, always convert units consistently (<code>1 Byte = 8 bits</code>, <code>1 Mbps = 10⁶ bps</code>) and clearly distinguish between transmission delay (<code>L/R</code>) and propagation delay (<code>d/s</code>).
+              </div>
+            `
+          }
+        ]
+      },
+
+      ch2: {
+        navLabel: "chapter 2 application layer",
+        badge: "Chapter 2",
+        title: "Chapter 2: Application Layer",
+        subtitle: "Principles of network applications, HTTP/1.1–3, email (SMTP/IMAP), DNS, P2P file distribution, video streaming/CDNs, and socket programming.",
+        sections: [
+          {
+            id: "ch2-1",
+            tocLabel: "2.1 Principles of Network Applications",
+            heading: "2.1 Principles of Network Applications",
+            html: `
+              <p>Network applications run on end systems and communicate across the network without executing application software on core routers or switches. Two dominant architectures organize these applications:</p>
+              <ul>
+                <li><strong>Client-Server Architecture:</strong> An always-on server with a fixed IP address responds to requests from many clients. Large services use data centers with clusters of hosts.</li>
+                <li><strong>Peer-to-Peer (P2P) Architecture:</strong> Minimal reliance on dedicated servers; end systems (peers) communicate directly and are often intermittently connected with changing IP addresses.</li>
+              </ul>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: Processes, Sockets &amp; Addressing</div>
+                Processes communicate by sending messages through a software interface called a <strong>socket</strong>. To identify a receiving process uniquely, a sender specifies both the destination host's <strong>IP address</strong> and its <strong>port number</strong> (e.g., port 80 for HTTP, 443 for HTTPS, 25 for SMTP, 53 for DNS).
+              </div>
+              <p>When choosing a transport protocol, applications evaluate four requirements: <em>reliable data transfer</em>, <em>throughput</em> (bandwidth-sensitive vs. elastic), <em>timing</em> (latency bounds), and <em>security</em> (encryption, integrity, authentication).</p>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>Application</th><th>Architecture</th><th>Transport</th><th>Port</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Web</td><td>Client-server</td><td>TCP</td><td>80 / 443</td></tr>
+                    <tr><td>Email</td><td>Client-server</td><td>TCP</td><td>25 / 110 / 143</td></tr>
+                    <tr><td>DNS</td><td>Client-server</td><td>UDP (mostly)</td><td>53</td></tr>
+                    <tr><td>BitTorrent</td><td>P2P</td><td>TCP</td><td>6881–6889</td></tr>
+                    <tr><td>Skype</td><td>P2P / hybrid</td><td>UDP / TCP</td><td>Dynamic</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: "ch2-2",
+            tocLabel: "2.2 The Web and HTTP",
+            heading: "2.2 The Web and HTTP",
+            html: `
+              <p>The <strong>HyperText Transfer Protocol (HTTP)</strong> defines how Web clients (browsers) request Web pages from servers and how servers return objects. HTTP is a <em>stateless</em> protocol running over TCP (port 80) or TLS (HTTPS, port 443).</p>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>Connection Type</th><th>Behavior</th><th>Base Time (1 object)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Non-Persistent HTTP</strong></td><td>At most one object sent per TCP connection; closed after response.</td><td><code>2 RTT + transmit time</code></td></tr>
+                    <tr><td><strong>Persistent HTTP (1.1)</strong></td><td>Multiple objects sent over a single kept-alive TCP connection.</td><td><code>1 RTT</code> per additional object</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul>
+                <li><strong>Message Format:</strong> HTTP requests contain a request line (<code>GET</code>, <code>POST</code>, <code>HEAD</code>, <code>PUT</code>), header lines (<code>Host</code>, <code>User-Agent</code>, <code>Connection</code>), and optional entity body. Responses return a status code (<code>200 OK</code>, <code>301 Moved Permanently</code>, <code>304 Not Modified</code>, <code>400 Bad Request</code>, <code>404 Not Found</code>).</li>
+                <li><strong>Cookies:</strong> Because HTTP is stateless, sites use four cookie components (response header, request header, browser cookie file, back-end database) to track user sessions.</li>
+                <li><strong>Web Caching (Proxy Servers):</strong> Caches store recently requested objects close to clients, reducing response time and access-link traffic. <em>Conditional GET</em> (<code>If-Modified-Since</code>) keeps cached copies fresh.</li>
+                <li><strong>HTTP/2 &amp; HTTP/3:</strong> HTTP/2 divides messages into frames and multiplexes streams over a single TCP connection to eliminate head-of-line (HOL) blocking at the HTTP layer. HTTP/3 runs over <strong>QUIC</strong> (on UDP) to remove TCP-level HOL blocking and speed up connection setup.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch2-3",
+            tocLabel: "2.3 Electronic Mail (SMTP/IMAP)",
+            heading: "2.3 Electronic Mail in the Internet",
+            html: `
+              <p>Internet e-mail comprises three main components: <strong>user agents</strong> (mail clients), <strong>mail servers</strong> (each with user mailboxes and an outgoing message queue), and the <strong>Simple Mail Transfer Protocol (SMTP)</strong>.</p>
+              <ul>
+                <li><strong>SMTP (Port 25):</strong> A <em>push</em> protocol over TCP that transfers messages from the sender's mail server to the recipient's mail server using 7-bit ASCII encoding.</li>
+                <li><strong>Mail Access Protocols:</strong> Because SMTP cannot push mail to an offline client, recipients use <strong>IMAP</strong> (port 143/993) to retrieve and organize messages stored on the server, or Web-based HTTP/HTTPS interfaces.</li>
+              </ul>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: SMTP Push vs. IMAP Pull</div>
+                SMTP pushes a message from the sender's mail server to the recipient's mail server. The recipient then pulls the message from their mail server using IMAP or POP3 when they connect.
+              </div>
+            `
+          },
+          {
+            id: "ch2-4",
+            tocLabel: "2.4 DNS: The Internet's Directory",
+            heading: "2.4 DNS—The Internet's Directory Service",
+            html: `
+              <p>The <strong>Domain Name System (DNS)</strong> is a distributed database implemented in a hierarchy of DNS servers and an application-layer protocol (UDP port 53) that translates human-readable hostnames to IP addresses.</p>
+              <ul>
+                <li><strong>Services:</strong> Hostname-to-IP translation, <em>host aliasing</em> (canonical vs. alias names), <em>mail server aliasing</em>, and <em>load distribution</em> (rotating IP addresses).</li>
+                <li><strong>Hierarchy:</strong> Root DNS servers &rarr; Top-Level Domain (TLD) servers (<code>.com</code>, <code>.org</code>, <code>.edu</code>, country codes) &rarr; Authoritative DNS servers &rarr; Local DNS (resolver) servers with caching.</li>
+                <li><strong>Resource Records (RRs):</strong> Stored as 4-tuples <code>(Name, Value, Type, TTL)</code>: <code>A</code> (IPv4), <code>AAAA</code> (IPv6), <code>NS</code> (authoritative server), <code>CNAME</code> (alias), and <code>MX</code> (mail server).</li>
+              </ul>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: Recursive vs. Iterative DNS Queries</div>
+                In a <strong>recursive query</strong>, the resolver must return the final answer or an error. In an <strong>iterative query</strong>, each server returns the best answer it can (often a referral to another server), and the client follows the referrals.
+              </div>
+            `
+          },
+          {
+            id: "ch2-5",
+            tocLabel: "2.5 P2P File Distribution",
+            heading: "2.5 Peer-to-Peer File Distribution",
+            html: `
+              <p>In P2P file distribution (such as BitTorrent), every downloading peer simultaneously uploads chunks it already possesses to other peers, providing <strong>self-scalability</strong>.</p>
+              <div class="formula-box">
+                D<sub>cs</sub> &ge; max{ NF / u<sub>s</sub> , F / d<sub>min</sub> } &nbsp;&nbsp;|&nbsp;&nbsp;
+                D<sub>P2P</sub> &ge; max{ F / u<sub>s</sub> , F / d<sub>min</sub> , NF / (u<sub>s</sub> + &Sigma; u<sub>i</sub>) }
+              </div>
+              <p>As the number of peers <code>N</code> grows, client-server distribution time <code>D<sub>cs</sub></code> grows linearly, whereas P2P distribution time <code>D<sub>P2P</sub></code> remains bounded because total upload capacity increases with each joining peer.</p>
+            `
+          },
+          {
+            id: "ch2-6",
+            tocLabel: "2.6 Video Streaming and CDNs",
+            heading: "2.6 Video Streaming and Content Distribution Networks",
+            html: `
+              <p>Internet video dominates global bandwidth. <strong>DASH (Dynamic Adaptive Streaming over HTTP)</strong> encodes video into multiple bitrates divided into short chunks; clients dynamically request the highest bitrate sustainable by current bandwidth using a manifest file.</p>
+              <p><strong>Content Distribution Networks (CDNs)</strong> replicate content across geographically distributed clusters using two placement philosophies: <em>Enter Deep</em> (many small clusters inside access ISPs) and <em>Bring Home</em> (fewer large clusters at IXPs).</p>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>CDN Design</th><th>Characteristics</th><th>Best For</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Enter Deep</strong></td><td>Many small clusters inside access ISPs; close to end users</td><td>Reducing access-link latency</td></tr>
+                    <tr><td><strong>Bring Home</strong></td><td>Fewer large clusters at IXPs; deeper in the network</td><td>Reducing backbone cost, easier management</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: "ch2-7",
+            tocLabel: "2.7 Socket Programming",
+            heading: "2.7 Socket Programming: Creating Network Applications",
+            html: `
+              <ul>
+                <li><strong>UDP Sockets:</strong> Connectionless; each packet (datagram) must explicitly attach the destination IP address and port number.</li>
+                <li><strong>TCP Sockets:</strong> Connection-oriented; a server uses a <em>welcoming socket</em> to accept connections and spawns a dedicated <em>connection socket</em> for each client byte stream.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch2-8",
+            tocLabel: "2.8 Summary & Review",
+            heading: "2.8 Summary &amp; Review",
+            html: `
+              <div class="callout callout-example">
+                <div class="callout-title">Key Takeaways</div>
+                Master the distinction between persistent/non-persistent HTTP, DNS recursive vs. iterative queries, and how P2P distribution scales compared to client-server architectures. Practice calculating HTTP response times and P2P distribution lower bounds.
+              </div>
+            `
+          }
+        ]
+      },
+
+      ch3: {
+        navLabel: "chapter 3 transport layer",
+        badge: "Chapter 3",
+        title: "Chapter 3: Transport Layer",
+        subtitle: "Multiplexing/demultiplexing, UDP, principles of reliable data transfer (rdt), TCP connection management, flow control, congestion control, and QUIC.",
+        sections: [
+          {
+            id: "ch3-1",
+            tocLabel: "3.1 Introduction & Services",
+            heading: "3.1 Introduction and Transport-Layer Services",
+            html: `
+              <p>The transport layer provides <strong>logical communication between application processes</strong> running on different hosts, extending the network layer's host-to-host delivery service. Transport protocols run solely in end systems.</p>
+              <ul>
+                <li><strong>UDP:</strong> Connectionless, unreliable, minimal overhead. No handshake, no flow control, no congestion control.</li>
+                <li><strong>TCP:</strong> Connection-oriented, reliable, in-order byte stream. Flow control, congestion control, connection setup/teardown.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch3-2",
+            tocLabel: "3.2 Multiplexing & Demultiplexing",
+            heading: "3.2 Multiplexing and Demultiplexing",
+            html: `
+              <p><strong>Multiplexing</strong> gathers data chunks from multiple sockets at the sender and encapsulates them with transport headers. <strong>Demultiplexing</strong> delivers received segments to the correct socket at the receiver.</p>
+              <ul>
+                <li><strong>UDP (Connectionless):</strong> Identified by a 2-tuple: <code>(dest IP, dest port)</code>.</li>
+                <li><strong>TCP (Connection-Oriented):</strong> Identified by a 4-tuple: <code>(source IP, source port, dest IP, dest port)</code>.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch3-3",
+            tocLabel: "3.3 Connectionless Transport: UDP",
+            heading: "3.3 Connectionless Transport: UDP",
+            html: `
+              <p><strong>UDP</strong> adds minimal functionality over IP: multiplexing/demultiplexing and an optional error-checking <strong>checksum</strong> (1s complement sum of 16-bit words). With an 8-byte header (Source Port, Dest Port, Length, Checksum), UDP offers zero handshake delay, no connection state, and fine-grained control over sending rate—ideal for DNS, VoIP, and QUIC.</p>
+            `
+          },
+          {
+            id: "ch3-4",
+            tocLabel: "3.4 Reliable Data Transfer (rdt)",
+            heading: "3.4 Principles of Reliable Data Transfer",
+            html: `
+              <p>Building reliable delivery over an unreliable channel progresses through incremental finite-state machine designs:</p>
+              <ul>
+                <li><strong>rdt 1.0:</strong> Perfectly reliable channel.</li>
+                <li><strong>rdt 2.0 / 2.1 / 2.2:</strong> Channel with bit errors &rarr; adds checksums, ACKs/NAKs, and 1-bit sequence numbers (0, 1).</li>
+                <li><strong>rdt 3.0 (Alternating-Bit):</strong> Channel with bit errors and packet loss &rarr; adds countdown timers and retransmissions.</li>
+              </ul>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: Pipelining — GBN vs. Selective Repeat</div>
+                Stop-and-wait has poor utilization on high bandwidth-delay product links. <strong>Pipelining</strong> allows multiple unacknowledged packets in flight: <strong>Go-Back-N (GBN)</strong> uses cumulative ACKs and retransmits the entire window on timeout; <strong>Selective Repeat (SR)</strong> uses individual ACKs and buffers out-of-order packets to retransmit only missing ones.
+              </div>
+            `
+          },
+          {
+            id: "ch3-5",
+            tocLabel: "3.5 Connection-Oriented TCP",
+            heading: "3.5 Connection-Oriented Transport: TCP",
+            html: `
+              <p><strong>TCP</strong> provides a reliable, full-duplex, in-order byte stream over a point-to-point connection established with a <strong>3-way handshake</strong> (<code>SYN</code>, <code>SYNACK</code>, <code>ACK</code>) and closed with <code>FIN</code>/<code>ACK</code> exchanges.</p>
+              <div class="formula-box">
+                EstimatedRTT = (1 &minus; &alpha;)·EstimatedRTT + &alpha;·SampleRTT &nbsp;&nbsp;(&alpha; = 0.125)<br/>
+                DevRTT = (1 &minus; &beta;)·DevRTT + &beta;·|SampleRTT &minus; EstimatedRTT| &nbsp;&nbsp;(&beta; = 0.25)<br/>
+                TimeoutInterval = EstimatedRTT + 4·DevRTT
+              </div>
+              <ul>
+                <li><strong>Flow Control:</strong> The receiver advertises its free buffer space in the <code>rwnd</code> header field so the sender does not overflow the receiver's buffer.</li>
+                <li><strong>Fast Retransmit:</strong> Receiving 3 duplicate ACKs triggers immediate retransmission of the missing segment without waiting for timeout expiration.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch3-6",
+            tocLabel: "3.6 Principles of Congestion Control",
+            heading: "3.6 Principles of Congestion Control",
+            html: `
+              <p>Network congestion occurs when too many sources send too much data too quickly, causing long router queuing delays, packet drops, and wasted transmission capacity from unneeded retransmissions. Approaches include <em>end-to-end congestion control</em> (TCP) and <em>network-assisted congestion control</em> (ECN).</p>
+            `
+          },
+          {
+            id: "ch3-7",
+            tocLabel: "3.7 TCP Congestion Control",
+            heading: "3.7 TCP Congestion Control",
+            html: `
+              <p>TCP limits its sending rate using a congestion window (<code>cwnd</code>) such that <code>rate &approx; cwnd / RTT</code>. Classic TCP combines <strong>Slow Start</strong> (exponential growth up to <code>ssthresh</code>), <strong>Congestion Avoidance</strong> (linear AIMD growth), and <strong>Fast Recovery</strong>.</p>
+              <ul>
+                <li><strong>TCP CUBIC:</strong> Replaces linear growth with a cubic function of time since the last loss event to probe faster on high-bandwidth links.</li>
+                <li><strong>BBR:</strong> Model-based congestion control measuring bottleneck bandwidth and minimum RTT rather than reacting strictly to packet loss.</li>
+                <li><strong>Fairness:</strong> AIMD converges toward an equal share <code>R/K</code> for <code>K</code> competing TCP sessions sharing a bottleneck link of rate <code>R</code>.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch3-8",
+            tocLabel: "3.8 Evolution: QUIC",
+            heading: "3.8 Evolution of Transport-Layer Functionality: QUIC",
+            html: `
+              <p><strong>QUIC</strong> is a modern, encrypted, connection-oriented transport protocol built on top of UDP. It combines connection and TLS 1.3 handshakes into as little as 1 RTT (0-RTT for repeat connections), multiplexes independent streams without TCP head-of-line blocking, and supports seamless connection migration across IP changes.</p>
+            `
+          },
+          {
+            id: "ch3-9",
+            tocLabel: "3.9 Summary & Review",
+            heading: "3.9 Summary &amp; Review",
+            html: `
+              <div class="callout callout-example">
+                <div class="callout-title">Key Takeaways</div>
+                Distinguish between <em>flow control</em> (protecting the receiver buffer via <code>rwnd</code>) and <em>congestion control</em> (protecting the network via <code>cwnd</code>). Be comfortable tracing GBN/SR sequence numbers, computing TCP RTT/TimeoutInterval, and drawing <code>cwnd</code> graphs.
+              </div>
+            `
+          }
+        ]
+      },
+
+      ch4: {
+        navLabel: "chapter 4 the network layer: data plane",
+        badge: "Chapter 4",
+        title: "Chapter 4: The Network Layer: Data Plane",
+        subtitle: "Router architecture, packet scheduling, IPv4/IPv6 addressing, CIDR, DHCP, NAT, generalized forwarding, SDN, and middleboxes.",
+        sections: [
+          {
+            id: "ch4-1",
+            tocLabel: "4.1 Overview",
+            heading: "4.1 Overview of the Network Layer",
+            html: `
+              <p>The network layer moves packets from a sending host to a receiving host via two interacting functions: <strong>Forwarding (Data Plane)</strong>—a local, per-router hardware decision transferring a packet from an input link to the appropriate output link—and <strong>Routing (Control Plane)</strong>—the network-wide software logic determining the end-to-end path.</p>
+              <p>The Internet provides a <em>best-effort service model</em> with no guarantees on delivery, ordering, delay, or bandwidth.</p>
+            `
+          },
+          {
+            id: "ch4-2",
+            tocLabel: "4.2 What's Inside a Router?",
+            heading: "4.2 What’s Inside a Router?",
+            html: `
+              <ul>
+                <li><strong>Input Ports:</strong> Physical/link termination, header lookup via <em>longest prefix matching</em>, and forwarding table lookup.</li>
+                <li><strong>Switching Fabric:</strong> Transfers packets from input to output ports via <em>memory</em>, a shared <em>bus</em>, or an <em>interconnection network (crossbar)</em>.</li>
+                <li><strong>Output Ports &amp; Queuing:</strong> Buffers packets and runs scheduling disciplines: <strong>FIFO</strong>, <strong>Priority Queuing</strong>, <strong>Round Robin (RR)</strong>, and <strong>Weighted Fair Queuing (WFQ)</strong>.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch4-3",
+            tocLabel: "4.3 The Internet Protocol (IP)",
+            heading: "4.3 The Internet Protocol (IP): IPv4, Addressing, NAT, and IPv6",
+            html: `
+              <p>IPv4 uses 32-bit addresses structured with <strong>CIDR</strong> (<code>a.b.c.d/x</code>), where the first <code>x</code> bits identify the subnet prefix. Routers aggregate prefixes to keep forwarding tables small.</p>
+              <ul>
+                <li><strong>DHCP:</strong> Dynamically assigns IP addresses, subnet mask, default gateway, and DNS server via Discover–Offer–Request–ACK.</li>
+                <li><strong>NAT (Network Address Translation):</strong> Maps private internal addresses/ports to a single public IPv4 address using a NAT translation table.</li>
+                <li><strong>IPv6:</strong> Uses 128-bit addresses, a streamlined fixed 40-byte header, eliminates router fragmentation, and transitions alongside IPv4 via <em>tunneling</em>.</li>
+              </ul>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: Longest Prefix Match</div>
+                When multiple forwarding table entries match a destination IP, the router uses the entry with the longest matching prefix (most specific route).
+              </div>
+            `
+          },
+          {
+            id: "ch4-4",
+            tocLabel: "4.4 Generalized Forwarding & SDN",
+            heading: "4.4 Generalized Forwarding and SDN",
+            html: `
+              <p>Software-Defined Networking (SDN) generalizes router forwarding into <strong>match-plus-action</strong> flow tables (e.g., <strong>OpenFlow</strong>). Switches match across multiple header fields (Link, Network, Transport) and apply actions such as forwarding, dropping, modifying fields, or sending to the controller.</p>
+            `
+          },
+          {
+            id: "ch4-5",
+            tocLabel: "4.5 Middleboxes",
+            heading: "4.5 Middleboxes",
+            html: `
+              <p><strong>Middleboxes</strong> perform specialized functions inside the network beyond standard forwarding—such as NAT boxes, firewalls, intrusion detection systems (IDS), load balancers, and caching appliances.</p>
+            `
+          },
+          {
+            id: "ch4-6",
+            tocLabel: "4.6 Summary & Review",
+            heading: "4.6 Summary &amp; Review",
+            html: `
+              <div class="callout callout-example">
+                <div class="callout-title">Key Takeaways</div>
+                Practice binary prefix matching for CIDR forwarding tables, trace DHCP/NAT address translations, and contrast IPv4 (32-bit, variable header) with IPv6 (128-bit, fixed 40-byte header).
+              </div>
+            `
+          }
+        ]
+      },
+
+      ch5: {
+        navLabel: "chapter 5 the network layer: control plane",
+        badge: "Chapter 5",
+        title: "Chapter 5: The Network Layer: Control Plane",
+        subtitle: "Link-state and distance-vector routing, OSPF, BGP, SDN control plane, ICMP, and network management (SNMP, NETCONF/YANG).",
+        sections: [
+          {
+            id: "ch5-1",
+            tocLabel: "5.1 Introduction",
+            heading: "5.1 Introduction",
+            html: `
+              <p>The control plane configures forwarding tables across routers via either <strong>per-router control</strong> (distributed routing protocols running on each router) or <strong>logically centralized control</strong> (an SDN controller computing and installing flow tables).</p>
+            `
+          },
+          {
+            id: "ch5-2",
+            tocLabel: "5.2 Routing Algorithms",
+            heading: "5.2 Routing Algorithms: Link-State vs. Distance-Vector",
+            html: `
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>Algorithm</th><th>Information Scope</th><th>Technique</th><th>Key Issue</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Link-State (LS)</strong></td><td>Global topology via flooding</td><td>Dijkstra's shortest-path algorithm</td><td>Route oscillations</td></tr>
+                    <tr><td><strong>Distance-Vector (DV)</strong></td><td>Iterative exchange with neighbors</td><td>Bellman-Ford equation</td><td>Count-to-infinity</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="formula-box">
+                Bellman-Ford: d<sub>x</sub>(y) = min<sub>v</sub> { c(x, v) + d<sub>v</sub>(y) }
+              </div>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: Dijkstra's Algorithm</div>
+                Each router computes the shortest path to every other node by iteratively selecting the closest unvisited node and relaxing its neighbors.
+              </div>
+            `
+          },
+          {
+            id: "ch5-3",
+            tocLabel: "5.3 Intra-AS Routing: OSPF",
+            heading: "5.3 Intra-AS Routing in the Internet: OSPF",
+            html: `
+              <p>To scale to billions of hosts, routers are grouped into <strong>Autonomous Systems (ASes)</strong>. Within an AS, <strong>OSPF (Open Shortest Path First)</strong> uses link-state flooding over IP, supports multiple equal-cost paths, authentication, and hierarchical areas (backbone area 0 plus local areas).</p>
+            `
+          },
+          {
+            id: "ch5-4",
+            tocLabel: "5.4 Routing Among ISPs: BGP",
+            heading: "5.4 Routing Among the ISPs: BGP",
+            html: `
+              <p><strong>BGP (Border Gateway Protocol)</strong> is the de facto inter-AS routing protocol. It advertises reachability to CIDR prefixes along with path attributes (<code>AS-PATH</code>, <code>NEXT-HOP</code>). Routers apply <strong>policy-based</strong> route selection: local preference &rarr; shortest AS-PATH &rarr; closest NEXT-HOP (<em>hot-potato routing</em>) &rarr; BGP identifier. BGP also enables <strong>IP-Anycast</strong> for CDNs and DNS root servers.</p>
+            `
+          },
+          {
+            id: "ch5-5",
+            tocLabel: "5.5 The SDN Control Plane",
+            heading: "5.5 The SDN Control Plane",
+            html: `
+              <p>An SDN control plane separates <em>network control applications</em> (routing, access control, load balancing) from the <em>control-plane platform</em> via northbound APIs, and communicates with controlled switches via southbound protocols such as <strong>OpenFlow</strong>.</p>
+            `
+          },
+          {
+            id: "ch5-6",
+            tocLabel: "5.6 ICMP",
+            heading: "5.6 ICMP: The Internet Control Message Protocol",
+            html: `
+              <p><strong>ICMP</strong> carries network-layer error reports and diagnostic messages directly inside IP datagrams—powering tools like <code>ping</code> (Echo Request/Reply) and <code>traceroute</code> (TTL Expired messages).</p>
+            `
+          },
+          {
+            id: "ch5-7",
+            tocLabel: "5.7 Network Management",
+            heading: "5.7 Network Management: SNMP, MIB, and NETCONF/YANG",
+            html: `
+              <p>Administrators monitor and configure devices using the <strong>Management Information Base (MIB)</strong> and protocols like <strong>SNMP</strong> (monitoring/traps) and modern <strong>NETCONF/YANG</strong> (transactional XML/JSON configuration management).</p>
+            `
+          },
+          {
+            id: "ch5-8",
+            tocLabel: "5.8 Summary & Review",
+            heading: "5.8 Summary &amp; Review",
+            html: `
+              <div class="callout callout-example">
+                <div class="callout-title">Key Takeaways</div>
+                Master Dijkstra's step-by-step table and Bellman-Ford updates, understand why intra-AS routing (OSPF) optimizes performance while inter-AS routing (BGP) enforces policy, and trace how <code>traceroute</code> leverages ICMP.
+              </div>
+            `
+          },
+          {
+            id: "ch5-9",
+            tocLabel: "5.9 Routing Algorithm Comparison Details",
+            heading: "5.9 Routing Algorithm Comparison Details",
+            html: `
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>Feature</th><th>Link-State (OSPF)</th><th>Distance-Vector (RIP)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Topology knowledge</strong></td><td>Complete graph at each router</td><td>Only distance to neighbors</td></tr>
+                    <tr><td><strong>Update trigger</strong></td><td>Triggered on topology change</td><td>Periodic (e.g., every 30s)</td></tr>
+                    <tr><td><strong>Convergence speed</strong></td><td>Fast</td><td>Slow (count-to-infinity)</td></tr>
+                    <tr><td><strong>Message size</strong></td><td>Can be large (full LSAs)</td><td>Small (distance vector)</td></tr>
+                    <tr><td><strong>Robustness</strong></td><td>More robust</td><td>Prone to routing loops</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: "ch5-10",
+            tocLabel: "5.10 BGP Path Attributes Deep Dive",
+            heading: "5.10 BGP Path Attributes Deep Dive",
+            html: `
+              <ul>
+                <li><strong>AS-PATH:</strong> Ordered list of ASes a route has traversed. Used for loop detection and path length comparison.</li>
+                <li><strong>NEXT-HOP:</strong> IP address of the next router to use to reach the destination.</li>
+                <li><strong>LOCAL_PREF:</strong> Degree of preference for an exit point from the AS (higher = preferred). Not advertised to external peers.</li>
+                <li><strong>MED (Multi-Exit Discriminator):</strong> Tells external neighbors which entry point into an AS is preferred (lower = preferred).</li>
+                <li><strong>COMMUNITY:</strong> Tags applied to routes for policy-based grouping and filtering.</li>
+              </ul>
+            `
+          }
+        ]
+      },
+
+      ch6: {
+        navLabel: "chapter 6 the link layer and lans",
+        badge: "Chapter 6",
+        title: "Chapter 6: The Link Layer and LANs",
+        subtitle: "Error detection (CRC), multiple access protocols (CSMA/CD), MAC/ARP, Ethernet, switches, VLANs, MPLS, and data center networking.",
+        sections: [
+          {
+            id: "ch6-1",
+            tocLabel: "6.1 Introduction & Services",
+            heading: "6.1 Introduction to the Link Layer",
+            html: `
+              <p>The link layer transfers network-layer datagrams encapsulated in <strong>frames</strong> across a single physical link between adjacent nodes, implemented largely in hardware inside the Network Interface Card (NIC).</p>
+            `
+          },
+          {
+            id: "ch6-2",
+            tocLabel: "6.2 Error Detection & Correction",
+            heading: "6.2 Error-Detection and -Correction Techniques",
+            html: `
+              <ul>
+                <li><strong>Parity Checking:</strong> Single parity bit detects odd numbers of bit flips; 2D parity can detect and correct single-bit errors.</li>
+                <li><strong>Internet Checksum:</strong> 16-bit 1s complement sum used in transport/network headers.</li>
+                <li><strong>CRC (Cyclic Redundancy Check):</strong> Polynomial division using an <code>(r+1)</code>-bit generator <code>G</code>; widely used in Ethernet and WiFi for strong burst-error detection.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch6-3",
+            tocLabel: "6.3 Multiple Access Protocols",
+            heading: "6.3 Multiple Access Links and Protocols",
+            html: `
+              <p>Nodes sharing a broadcast channel coordinate transmissions using three classes of protocols:</p>
+              <ul>
+                <li><strong>Channel Partitioning:</strong> TDMA, FDMA, CDMA.</li>
+                <li><strong>Random Access:</strong> Slotted ALOHA, pure ALOHA, <strong>CSMA/CD</strong> (used in classic Ethernet with binary exponential backoff).</li>
+                <li><strong>Taking Turns:</strong> Polling and token-passing protocols.</li>
+              </ul>
+              <p>Cable access networks combine these techniques in <strong>DOCSIS</strong>.</p>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: CSMA/CD Collision Handling</div>
+                Before sending, a node listens to the channel (carrier sense). If idle, it transmits; if a collision is detected, it stops and waits a random backoff time before retrying (binary exponential backoff).
+              </div>
+            `
+          },
+          {
+            id: "ch6-4",
+            tocLabel: "6.4 Switched LANs",
+            heading: "6.4 Switched Local Area Networks",
+            html: `
+              <ul>
+                <li><strong>MAC Addresses &amp; ARP:</strong> Each NIC has a flat 48-bit MAC address. <strong>ARP (Address Resolution Protocol)</strong> broadcasts a query on the LAN to resolve an IP address to a MAC address.</li>
+                <li><strong>Ethernet:</strong> Dominant wired LAN technology supporting speeds from 10 Mbps to 400 Gbps using a connectionless, unreliable frame format.</li>
+                <li><strong>Link-Layer Switches:</strong> Plug-and-play, <em>self-learning</em> devices that inspect MAC addresses, filter frames, and forward only to the required interface—eliminating collisions.</li>
+                <li><strong>VLANs:</strong> Logically partition a physical switch into multiple isolated broadcast domains using IEEE 802.1Q frame tags.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch6-5",
+            tocLabel: "6.5 MPLS",
+            heading: "6.5 Link Virtualization: MPLS",
+            html: `
+              <p><strong>Multiprotocol Label Switching (MPLS)</strong> inserts a fixed-length label between link and network headers so label-switched routers forward frames at high speed and support traffic engineering and VPNs.</p>
+            `
+          },
+          {
+            id: "ch6-6",
+            tocLabel: "6.6 Data Center Networking",
+            heading: "6.6 Data Center Networking",
+            html: `
+              <p>Modern cloud data centers use hierarchical switch topologies (Top-of-Rack, Aggregation, Core) and load balancers to deliver high bisection bandwidth and low latency across tens of thousands of servers.</p>
+            `
+          },
+          {
+            id: "ch6-7",
+            tocLabel: "6.7 Day in the Life of a Web Request",
+            heading: "6.7 Retrospective: A Day in the Life of a Web Page Request",
+            html: `
+              <p>Loading a single webpage ties together every layer: <strong>DHCP</strong> assigns an IP &rarr; <strong>ARP</strong> finds the gateway MAC &rarr; <strong>DNS</strong> resolves the hostname &rarr; <strong>TCP 3-way handshake</strong> opens a connection &rarr; <strong>HTTP GET/response</strong> delivers the page over Ethernet/WiFi frames routed via OSPF and BGP.</p>
+            `
+          },
+          {
+            id: "ch6-8",
+            tocLabel: "6.8 Summary & Review",
+            heading: "6.8 Summary &amp; Review",
+            html: `
+              <div class="callout callout-example">
+                <div class="callout-title">Key Takeaways</div>
+                Remember the golden rule: IP addresses stay end-to-end (absent NAT), whereas MAC addresses change at every router hop. Practice CRC binary division and tracing switch self-learning tables.
+              </div>
+            `
+          },
+          {
+            id: "ch6-9",
+            tocLabel: "6.9 Error Detection Details (CRC)",
+            heading: "6.9 Error Detection Details: CRC",
+            html: `
+              <p><strong>CRC (Cyclic Redundancy Check)</strong> treats the data stream as coefficients of a polynomial. The sender and receiver agree on a generator polynomial <code>G</code> of degree <code>r</code> (<code>r+1</code> bits). The sender appends <code>r</code> zero bits to the message <code>D</code>, divides by <code>G</code> using modulo-2 arithmetic (XOR), and appends the remainder (the <em>Frame Check Sequence, FCS</em>) to the frame.</p>
+              <div class="formula-box">
+                Transmitted bits = D × 2<sup>r</sup> XOR (remainder of D × 2<sup>r</sup> ÷ G)
+              </div>
+              <p>The receiver divides the received frame (data + FCS) by <code>G</code>; if the remainder is zero, the frame is assumed error-free. CRC detects all burst errors of length ≤ r, all odd-numbered bit errors, and most longer burst errors.</p>
+            `
+          },
+          {
+            id: "ch6-10",
+            tocLabel: "6.10 Ethernet Frame & Switch Learning",
+            heading: "6.10 Ethernet Frame Format and Switch Self-Learning",
+            html: `
+              <p><strong>Ethernet frames</strong> use a connectionless, unreliable service: no ACKs, no retransmission at the link layer. A standard frame includes preamble, destination MAC (6 bytes), source MAC (6 bytes), EtherType/length, payload (46–1500 bytes), and FCS (4 bytes). IEEE 802.1Q adds a 4-byte VLAN tag.</p>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: Switch Self-Learning</div>
+                A switch inspects the source MAC of every incoming frame and records which port that MAC is on. It then forwards frames only out the port leading to the destination MAC, flooding unknown destinations out all ports except the receiving one. This eliminates collisions on switched Ethernet.
+              </div>
+            `
+          },
+          {
+            id: "ch6-11",
+            tocLabel: "6.11 VLANs & Trunking",
+            heading: "6.11 VLANs and 802.1Q Trunking",
+            html: `
+              <p><strong>VLANs</strong> logically partition a single physical switch into multiple isolated broadcast domains. Frames crossing trunk links between switches carry an 802.1Q tag with a VLAN ID (12 bits, supporting up to 4094 VLANs). Access ports belong to one VLAN and send/receive untagged frames; trunk ports carry tagged frames for multiple VLANs.</p>
+            `
+          }
+        ]
+      },
+
+      ch7: {
+        navLabel: "chapter 7 wireless and mobile networks",
+        badge: "Chapter 7",
+        title: "Chapter 7: Wireless and Mobile Networks",
+        subtitle: "Wireless links, CDMA, IEEE 802.11 WiFi (CSMA/CA), Bluetooth, 4G LTE / 5G cellular architecture, and mobility management.",
+        sections: [
+          {
+            id: "ch7-1",
+            tocLabel: "7.1 Introduction",
+            heading: "7.1 Introduction",
+            html: `
+              <p>Wireless networks consist of wireless hosts, base stations (access points or cell towers), and wireless links operating in either <em>infrastructure</em> mode or <em>ad hoc</em> mode.</p>
+            `
+          },
+          {
+            id: "ch7-2",
+            tocLabel: "7.2 Wireless Links & CDMA",
+            heading: "7.2 Wireless Links and Network Characteristics",
+            html: `
+              <p>Compared to wired links, wireless channels experience decreasing signal strength (path loss), multipath propagation, interference, and the <strong>hidden-terminal problem</strong>. <strong>CDMA (Code Division Multiple Access)</strong> encodes each user's bits with a unique orthogonal chip code so multiple users can transmit simultaneously on the same frequency.</p>
+            `
+          },
+          {
+            id: "ch7-3",
+            tocLabel: "7.3 WiFi: IEEE 802.11",
+            heading: "7.3 WiFi: 802.11 Wireless LANs",
+            html: `
+              <p>WiFi organizes stations into a <strong>Basic Service Set (BSS)</strong> served by an Access Point (AP). Because wireless radios cannot reliably detect collisions while transmitting, 802.11 uses <strong>CSMA/CA</strong> (Collision Avoidance) with link-layer ACKs, random backoff, and optional RTS/CTS reservation frames. IEEE 802.11 frames include up to four address fields to handle AP-to-router forwarding.</p>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: CSMA/CA vs. CSMA/CD</div>
+                In wireless, a node cannot listen while transmitting (collision detection is impractical). CSMA/CA avoids collisions instead: it senses the medium, waits a random backoff, and optionally uses RTS/CTS to reserve the channel before sending data.
+              </div>
+            `
+          },
+          {
+            id: "ch7-4",
+            tocLabel: "7.4 Cellular: 4G LTE & 5G",
+            heading: "7.4 Cellular Networks: 4G and 5G",
+            html: `
+              <ul>
+                <li><strong>4G LTE:</strong> All-IP packet-switched architecture featuring base stations (eNodeB), Serving/PDN Gateways (S-GW/P-GW), Mobility Management Entity (MME), and Home Subscriber Server (HSS).</li>
+                <li><strong>5G:</strong> Introduces millimeter-wave (mmWave) frequencies, massive MIMO, beamforming, network slicing, and ultra-low latency for eMBB, mMTC, and URLLC use cases.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch7-5",
+            tocLabel: "7.5 Mobility Management Principles",
+            heading: "7.5 Mobility Management: Principles",
+            html: `
+              <p>A mobile device has a permanent <em>home network</em> and temporarily attaches to a <em>visited network</em>. Routing to the mobile device relies on either <strong>indirect routing</strong> (tunneling through the home network, causing triangle routing) or <strong>direct routing</strong> (the correspondent learns the visited care-of address directly).</p>
+            `
+          },
+          {
+            id: "ch7-6",
+            tocLabel: "7.6 Mobility in Practice",
+            heading: "7.6 Mobility Management in Practice",
+            html: `
+              <p>In 4G/5G cellular networks, mobility is handled seamlessly through GTP tunneling between base stations and gateways during <strong>handovers</strong>, preserving active TCP sessions as users move across cell towers.</p>
+            `
+          },
+          {
+            id: "ch7-7",
+            tocLabel: "7.7 Impact on Higher Layers",
+            heading: "7.7 Wireless and Mobility: Impact on Higher-Layer Protocols",
+            html: `
+              <p>Because classic TCP interprets any packet loss as network congestion, wireless bit errors or brief handover drops can unnecessarily cut TCP's congestion window in half. Techniques like link-layer ARQ, split-connection approaches, and QUIC connection migration mitigate this impact.</p>
+            `
+          },
+          {
+            id: "ch7-8",
+            tocLabel: "7.8 Summary & Review",
+            heading: "7.8 Summary &amp; Review",
+            html: `
+              <div class="callout callout-example">
+                <div class="callout-title">Key Takeaways</div>
+                Be able to explain why 802.11 uses CSMA/CA instead of CSMA/CD, solve simple CDMA encoding/decoding problems, and compare indirect vs. direct routing in mobility management.
+              </div>
+            `
+          },
+          {
+            id: "ch7-9",
+            tocLabel: "7.9 CDMA Encoding Detail",
+            heading: "7.9 CDMA Encoding Detail",
+            html: `
+              <p><strong>CDMA</strong> assigns each user a unique <em>chip sequence</em> (orthogonal code) of length N. To send bit +1, the user transmits its chip sequence; to send bit –1, it transmits the negation. The receiver correlates the sum of all signals with the target user's chip sequence; because codes are orthogonal, only the target user's contribution adds constructively while others cancel to near zero.</p>
+              <div class="formula-box">
+                Received = Σ<sub>i</sub> (b<sub>i</sub> × c<sub>i</sub>) + noise &nbsp;&nbsp;|&nbsp;&nbsp; Decode user k: Received · c<sub>k</sub> / N ≈ b<sub>k</sub>
+              </div>
+            `
+          },
+          {
+            id: "ch7-10",
+            tocLabel: "7.10 802.11 Frame & RTS/CTS",
+            heading: "7.10 802.11 Frame Exchange and RTS/CTS",
+            html: `
+              <p>Before transmitting a data frame, an 802.11 station may send a short <strong>RTS (Request to Send)</strong> frame; the AP replies with a <strong>CTS (Clear to Send)</strong> frame containing a duration field. Nearby stations hearing either frame defer transmission for the stated duration, reserving the medium and solving the hidden-terminal problem. After the data frame, the receiver sends an <strong>ACK</strong>; if the sender does not receive the ACK within a timeout, it assumes collision or error and retries with backoff.</p>
+            `
+          }
+        ]
+      },
+
+      ch8: {
+        navLabel: "chapter 8 security in computer networks",
+        badge: "Chapter 8",
+        title: "Chapter 8: Security in Computer Networks",
+        subtitle: "Symmetric/public-key cryptography, hashing, digital signatures, authentication, PGP, TLS, IPsec/VPNs, WPA3, firewalls, and IDS.",
+        sections: [
+          {
+            id: "ch8-1",
+            tocLabel: "8.1 What Is Network Security?",
+            heading: "8.1 What Is Network Security?",
+            html: `
+              <p>Secure communication enforces four fundamental properties: <strong>Confidentiality</strong> (only authorized readers), <strong>Message Integrity</strong> (no undetected tampering), <strong>End-Point Authentication</strong> (verifying identity), and <strong>Operational Security</strong> (firewalls/IDS defending networks).</p>
+            `
+          },
+          {
+            id: "ch8-2",
+            tocLabel: "8.2 Principles of Cryptography",
+            heading: "8.2 Principles of Cryptography",
+            html: `
+              <ul>
+                <li><strong>Symmetric-Key Cryptography:</strong> Sender and receiver share a single secret key (e.g., <strong>AES</strong> block cipher). Very fast for bulk data encryption.</li>
+                <li><strong>Public-Key Cryptography:</strong> Uses a mathematically linked public/private key pair (e.g., <strong>RSA</strong>). Solves key distribution without a pre-shared secret.</li>
+              </ul>
+              <div class="formula-box">
+                RSA Encryption: c = m<sup>e</sup> mod n &nbsp;&nbsp;|&nbsp;&nbsp; Decryption: m = c<sup>d</sup> mod n
+              </div>
+              <div class="callout callout-concept">
+                <div class="callout-title">Concept: Symmetric vs. Public-Key</div>
+                Symmetric-key is fast but requires both parties to already share a secret key. Public-key solves the key-distribution problem but is computationally expensive, so it is typically used only to exchange a symmetric session key.
+              </div>
+            `
+          },
+          {
+            id: "ch8-3",
+            tocLabel: "8.3 Integrity & Digital Signatures",
+            heading: "8.3 Message Integrity and Digital Signatures",
+            html: `
+              <ul>
+                <li><strong>Cryptographic Hash Functions (SHA-256):</strong> Map arbitrary messages to fixed-length digests; computationally infeasible to invert or find collisions.</li>
+                <li><strong>MAC (Message Authentication Code):</strong> Combines a message with a shared secret key before hashing (<code>H(m + s)</code>).</li>
+                <li><strong>Digital Signatures &amp; CAs:</strong> Signing a hash with a private key provides integrity and non-repudiation. <strong>Certification Authorities (CAs)</strong> issue signed digital certificates binding public keys to identities.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch8-4",
+            tocLabel: "8.4 End-Point Authentication",
+            heading: "8.4 End-Point Authentication",
+            html: `
+              <p>To prevent <em>playback attacks</em>, authentication protocols include a one-time random value called a <strong>nonce</strong> (<code>R</code>) that the peer must encrypt or sign to prove liveness.</p>
+            `
+          },
+          {
+            id: "ch8-5",
+            tocLabel: "8.5 Securing E-Mail & PGP",
+            heading: "8.5 Securing E-Mail",
+            html: `
+              <p>Standards like <strong>PGP</strong> provide email confidentiality, integrity, and authentication by combining fast symmetric session keys (encrypting the message body) with public-key encryption (encrypting the session key) and digital signatures.</p>
+            `
+          },
+          {
+            id: "ch8-6",
+            tocLabel: "8.6 Securing TCP: TLS",
+            heading: "8.6 Securing TCP Connections: TLS",
+            html: `
+              <p><strong>Transport Layer Security (TLS)</strong> runs above TCP (powering HTTPS) to deliver encryption, data integrity, and server (and optional client) authentication. The handshake negotiates cipher suites, exchanges certificates, derives symmetric session keys, and protects application records with MACs/AEAD.</p>
+            `
+          },
+          {
+            id: "ch8-7",
+            tocLabel: "8.7 IPsec and VPNs",
+            heading: "8.7 Network-Layer Security: IPsec and VPNs",
+            html: `
+              <p><strong>IPsec</strong> provides network-layer confidentiality, integrity, and authentication—most commonly using <strong>ESP (Encapsulation Security Payload)</strong> in <em>tunnel mode</em> to create encrypted Virtual Private Networks (VPNs) between branch offices.</p>
+            `
+          },
+          {
+            id: "ch8-8",
+            tocLabel: "8.8 Securing Wireless & Cellular",
+            heading: "8.8 Securing Wireless LANs and 4G/5G Cellular Networks",
+            html: `
+              <p>Modern WiFi uses <strong>WPA2 / WPA3</strong> for mutual authentication and strong AES-based frame encryption between stations and access points, while 4G/5G cellular networks authenticate SIM credentials and encrypt radio-interface traffic.</p>
+            `
+          },
+          {
+            id: "ch8-9",
+            tocLabel: "8.9 Firewalls & IDS",
+            heading: "8.9 Operational Security: Firewalls and Intrusion Detection Systems",
+            html: `
+              <ul>
+                <li><strong>Traditional / Stateful Packet Filters:</strong> Inspect IP/TCP/UDP headers and track active connections to allow or block traffic.</li>
+                <li><strong>Application Gateways:</strong> Filter traffic based on application-layer data.</li>
+                <li><strong>IDS / IPS:</strong> Perform deep packet inspection (DPI) matching signatures or detecting traffic anomalies.</li>
+              </ul>
+            `
+          },
+          {
+            id: "ch8-10",
+            tocLabel: "8.10 Summary & Review",
+            heading: "8.10 Summary &amp; Review",
+            html: `
+              <div class="callout callout-example">
+                <div class="callout-title">Key Takeaways</div>
+                Practice computing small RSA key pairs, trace how TLS combines asymmetric certificates with symmetric session keys, and distinguish between stateless packet filters, stateful firewalls, and IDS.
+              </div>
+            `
+          },
+          {
+            id: "ch8-11",
+            tocLabel: "8.11 TLS Handshake Detail",
+            heading: "8.11 TLS Handshake Detail",
+            html: `
+              <p>TLS 1.3 handshake (1-RTT): Client sends ClientHello with supported cipher suites and key-share; server replies with ServerHello, certificate, and Finished; client verifies certificate, derives session keys, and sends Finished. Application data is then encrypted with the derived symmetric keys. 0-RTT mode lets a returning client send data immediately using a pre-shared key (PSK) from a prior session, at the cost of replay-attack risk.</p>
+            `
+          },
+          {
+            id: "ch8-12",
+            tocLabel: "8.12 IPsec Modes & ESP",
+            heading: "8.12 IPsec Modes: Transport vs. Tunnel",
+            html: `
+              <ul>
+                <li><strong>Transport mode:</strong> ESP protects only the payload; original IP header remains unchanged. Used for end-to-end host-to-host security.</li>
+                <li><strong>Tunnel mode:</strong> ESP encapsulates the entire original IP packet inside a new IP packet. Used for site-to-site VPNs where gateways encrypt traffic between networks.</li>
+              </ul>
+              <p>IPsec also provides AH (Authentication Header) for integrity and authentication without encryption, and IKE for automated key exchange.</p>
+            `
+          }
+        ]
+      }
+    };
+
+    const PAGE_ORDER = ['about', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8'];
+    let scrollObserver = null;
+
+    function buildChapterNav() {
+      const container = document.getElementById('chapterNavList');
+      container.innerHTML = PAGE_ORDER.filter(k => k !== 'about').map(key => {
+        const page = PAGES[key];
+        return `<button class="nav-link" data-page="${key}" onclick="selectPage('${key}')">${page.navLabel}</button>`;
+      }).join('');
+    }
+
+    function filterNav(query) {
+      const q = query.trim().toLowerCase();
+      let visibleCount = 0;
+      document.querySelectorAll('#chapterNavList .nav-link').forEach(btn => {
+        const key = btn.dataset.page;
+        const page = PAGES[key];
+        const match = !q ||
+          page.navLabel.toLowerCase().includes(q) ||
+          page.title.toLowerCase().includes(q) ||
+          page.subtitle.toLowerCase().includes(q);
+        btn.style.display = match ? 'block' : 'none';
+        if (match) visibleCount++;
+      });
+      document.getElementById('noSearchResults').classList.toggle('hidden', visibleCount > 0);
+    }
+
+    function selectPage(key, shouldScrollTop = true) {
+      if (!PAGES[key]) return;
+      const page = PAGES[key];
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === key);
+      });
+
+      const idx = PAGE_ORDER.indexOf(key);
+      const prevKey = idx > 0 ? PAGE_ORDER[idx - 1] : null;
+      const nextKey = idx < PAGE_ORDER.length - 1 ? PAGE_ORDER[idx + 1] : null;
+
+      const footerNavHtml = `
+        <div class="chapter-footer-nav">
+          ${prevKey ? `
+            <button class="footer-nav-btn text-left" onclick="selectPage('${prevKey}')">
+              <div class="text-xs text-slate-500 mb-0.5">&larr; Previous</div>
+              <div class="text-sm font-semibold text-[#4e6c94] truncate">${PAGES[prevKey].badge}</div>
+            </button>` : '<div></div>'}
+          ${nextKey ? `
+            <button class="footer-nav-btn text-right ml-auto" onclick="selectPage('${nextKey}')">
+              <div class="text-xs text-slate-500 mb-0.5">Next &rarr;</div>
+              <div class="text-sm font-semibold text-[#4e6c94] truncate">${PAGES[nextKey].badge}</div>
+            </button>` : '<div></div>'}
+        </div>
+      `;
+
+      const article = document.getElementById('mainArticle');
+      article.classList.remove('fade-in');
+      void article.offsetWidth;
+      article.innerHTML = `
+        <span class="chapter-badge">${page.badge}</span>
+        <h1>${page.title}</h1>
+        <p class="chapter-subtitle">${page.subtitle}</p>
+        ${page.sections.map(sec => `
+          <section id="${sec.id}" class="doc-section">
+            <h2>${sec.heading}</h2>
+            ${sec.html}
+          </section>
+        `).join('')}
+        ${footerNavHtml}
+      `;
+      article.classList.add('fade-in');
+
+      const tocList = document.getElementById('tocList');
+      tocList.innerHTML = page.sections.map((sec, i) => `
+        <a href="#${sec.id}" class="toc-link ${i === 0 ? 'active' : ''}" data-toc-id="${sec.id}" onclick="handleTocClick(event, '${sec.id}')">
+          ${sec.tocLabel}
+        </a>
+      `).join('');
+
+      setupScrollSpy(page.sections);
+      if (shouldScrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+      closeSidebar();
+    }
+
+    function handleTocClick(event, sectionId) {
+      event.preventDefault();
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActiveTocLink(sectionId);
+      }
+    }
+
+    function setActiveTocLink(sectionId) {
+      document.querySelectorAll('.toc-link').forEach(link => {
+        link.classList.toggle('active', link.dataset.tocId === sectionId);
+      });
+    }
+
+    function setupScrollSpy(sections) {
+      if (scrollObserver) scrollObserver.disconnect();
+      if (!sections || sections.length === 0) return;
+
+      scrollObserver = new IntersectionObserver((entries) => {
+        const visible = entries.filter(e => e.isIntersecting);
+        if (visible.length > 0) {
+          visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          setActiveTocLink(visible[0].target.id);
+        }
+      }, { rootMargin: '-76px 0px -65% 0px', threshold: 0 });
+
+      sections.forEach(sec => {
+        const el = document.getElementById(sec.id);
+        if (el) scrollObserver.observe(el);
+      });
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebarLeft').classList.toggle('open');
+      document.getElementById('mobileBackdrop').classList.toggle('open');
+    }
+
+    function closeSidebar() {
+      document.getElementById('sidebarLeft').classList.remove('open');
+      document.getElementById('mobileBackdrop').classList.remove('open');
+    }
+
+    window.onload = function () {
+      buildChapterNav();
+      selectPage('ch1', false);
+    };
+  </script>
+</body>
+</html>
